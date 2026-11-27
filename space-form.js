@@ -1,0 +1,97 @@
+/* Wicked Micro Markets website: the "Request a free site walk" form (Lucas, Nov 25, task 536; Sam's redesign Nov 27 adds the fit
+   quiz answers, saved as a "Fit quiz" line). Saves to the existing waitlist
+   table with the same anonymous insert the other website forms use, marked "Wicked Micro Markets space" so HQ shows it on the
+   vending Outreach & leads tab (src/lib/wmm-site-leads.ts reads it back). Nothing is emailed from here and nothing is promised:
+   the vending team reads it and Sam or Lucas write back. */
+(function (root) {
+  'use strict';
+  var SB = 'https://qriqixvbiyzofdybndfo.supabase.co';
+  var KEY = 'sb_publishable_Y_tKNLLO9BLRfP0AMSPjcw_9sNi3_hb';
+  var KIND = 'Wicked Micro Markets space';
+  var TYPES = ['Apartment building', 'Office', 'Hotel', 'Gym or studio', 'Campus or school', 'Hospital or senior living', 'Other'];
+  var PEOPLE = ['Under 50', '50 to 150', '150 to 500', 'Over 500', 'Not sure'];
+  var GOOD_EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+  function clean(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+
+  /** Check the fields. Returns { ok:true, value } or { ok:false, field, message }. */
+  function check(f) {
+    var name = clean(f.name), email = clean(f.email), phone = clean(f.phone), place = clean(f.place), town = clean(f.town);
+    var type = clean(f.type), people = clean(f.people), fit = clean(f.fit).slice(0, 120);
+    if (!place) return { ok: false, field: 'place', message: 'What is the place called?' };
+    if (!town) return { ok: false, field: 'town', message: 'Which town is it in?' };
+    if (TYPES.indexOf(type) < 0) return { ok: false, field: 'type', message: 'Pick the kind of place.' };
+    if (!name) return { ok: false, field: 'name', message: 'Please tell us your name.' };
+    if (!GOOD_EMAIL.test(email) || email.length > 254) return { ok: false, field: 'email', message: 'That email doesn’t look quite right. Mind checking it?' };
+    if (phone && !/^[0-9+().\-\s]{7,25}$/.test(phone)) return { ok: false, field: 'phone', message: 'That phone number doesn’t look right. Leave it blank if you’d rather.' };
+    return { ok: true, value: { name: name.slice(0, 60), email: email, phone: phone.slice(0, 25), place: place.slice(0, 80), town: town.slice(0, 60), type: type, people: PEOPLE.indexOf(people) >= 0 ? people : 'Not sure', fit: fit } };
+  }
+
+  /** The row to save (existing waitlist columns plus the free-text details column). */
+  function row(v) {
+    var details = [KIND, 'Place: ' + v.place, 'Town: ' + v.town, 'Type: ' + v.type, 'People a day: ' + v.people, 'Contact: ' + v.name, 'Phone: ' + (v.phone || 'none given')].concat(v.fit ? ['Fit quiz: ' + v.fit] : []).join('\n').slice(0, 800);
+    return { name: ('Wicked Micro Markets: ' + v.place).slice(0, 80), email: v.email, phone: v.phone || null, wants_to_test: false, details: details };
+  }
+
+  /** Save once. Resolves { saved:true, already:bool } or rejects. */
+  function save(v, fetcher) {
+    return fetcher(SB + '/rest/v1/waitlist', {
+      method: 'POST',
+      headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify(row(v)),
+    }).then(function (res) {
+      if (res.ok) return { saved: true, already: false };
+      if (res.status === 409) return { saved: true, already: true };
+      throw new Error('status ' + res.status);
+    });
+  }
+
+  /** Counts a finished request in Google Analytics as "generate_lead" (Lucas, Nov 25). Never sends what was typed. */
+  function lead(w, already) {
+    try { if (w && typeof w.gtag === 'function' && !already) w.gtag('event', 'generate_lead', { form_name: 'space' }); } catch (e) { /* analytics must never break the form */ }
+  }
+
+  var api = { lead: lead, check: check, row: row, save: save, TYPES: TYPES, PEOPLE: PEOPLE, KIND: KIND };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (!root || !root.document) return;
+
+  function wire(form) {
+    var ok = form.querySelector('.ok'), err = form.querySelector('.err'), btn = form.querySelector('button[type=submit]');
+    var label = btn.textContent;
+    function done(already) {
+      form.classList.add('sent');
+      lead(root, already);
+      ok.textContent = already ? 'We already have a request from that email, so you are on our list. Write to hello@wickedmicromarkets.com to add anything.' : 'Thank you. We read every request ourselves and will write back about your space.';
+      ok.hidden = false;
+      err.hidden = true;
+    }
+    form.addEventListener('input', function (e) { if (e.target.removeAttribute) e.target.removeAttribute('aria-invalid'); err.hidden = true; });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+      err.hidden = true;
+      var hp = form.querySelector('[name=website2]');
+      if (hp && hp.value) return; // a bot filled the hidden field
+      var get = function (n) { var el = form.querySelector('[name=' + n + ']'); return el ? el.value : ''; };
+      var res = check({ name: get('name'), email: get('email'), phone: get('phone'), place: get('place'), town: get('town'), type: get('type'), people: get('people'), fit: get('fit') });
+      if (!res.ok) {
+        err.textContent = res.message;
+        err.hidden = false;
+        var bad = form.querySelector('[name=' + res.field + ']');
+        if (bad) { bad.setAttribute('aria-invalid', 'true'); bad.focus(); }
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      save(res.value, root.fetch.bind(root)).then(function (r) { done(r.already); }).catch(function () {
+        err.textContent = 'That didn’t go through. Check your connection and try again, or write to hello@wickedmicromarkets.com.';
+        err.hidden = false;
+      }).then(function () {
+        btn.disabled = false;
+        btn.textContent = label;
+      });
+    });
+  }
+  function start() { root.document.querySelectorAll('form[data-space]').forEach(wire); }
+  if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', start); else start();
+})(typeof window !== 'undefined' ? window : null);
