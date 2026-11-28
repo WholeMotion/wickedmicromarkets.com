@@ -138,6 +138,30 @@ button{font:inherit;color:inherit}
 .cooler[data-step="3"] .grab{opacity:0;transform:translate(300px,-60px) rotate(18deg)}
 .cooler[data-step="3"] .msg{fill:#47E08A}
 
+
+.hero-art .twin{position:absolute;width:72%;left:-17%;top:15%;z-index:-1;filter:brightness(.72) saturate(.9);opacity:.95}
+.js .hero-art .twin{transform:translateX(30px);opacity:0;transition:transform 1.4s var(--ease) .5s,opacity 1.4s var(--ease) .5s}
+.js .hero.go .hero-art .twin{transform:none;opacity:.95}
+@media (max-width:900px){.hero-art .twin{left:-30%;width:74%}}
+@media (max-width:560px){.hero-art .twin{display:none}}
+
+/* About */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.duo{position:relative;aspect-ratio:1/1;max-width:440px;width:100%;justify-self:center}
+.duo .bub{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:600 clamp(64px,9vw,120px)/1 var(--display);letter-spacing:-.06em;color:var(--on);box-shadow:0 40px 70px -40px rgba(15,32,24,.7)}
+.duo .b1{left:0;top:0;background:var(--pine)}
+.duo .b2{right:0;bottom:0;background:var(--orange);color:var(--on-orange)}
+.duo .ring{position:absolute;inset:22%;border-radius:50%;border:2px dashed var(--line-2)}
+.duo .stripes{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:90px;gap:6px;z-index:2}
+.duo .stripes i{height:8px}
+.about blockquote{margin:0;font:600 clamp(26px,3vw,40px)/1.15 var(--display);letter-spacing:-.045em}
+.about .lede{max-width:52ch}
+.about-facts{list-style:none;margin:32px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.about-facts li{padding:10px 16px;border-radius:999px;background:var(--paper-3);box-shadow:inset 0 0 0 1px var(--line);font:500 15px/1.2 var(--text)}
+.about .sig{margin-top:28px;font:500 16px/1.4 var(--text);color:var(--ink-2)}
+.about .sig b{color:var(--ink);font-weight:600}
+@media (max-width:900px){.about{grid-template-columns:1fr}.duo{max-width:300px}}
+
 /* Bento */
 .bento{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto auto;gap:14px;margin-top:64px}
 .tile{position:relative;border-radius:28px;padding:clamp(24px,2.6vw,36px);background:var(--paper-3);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
@@ -174,7 +198,7 @@ button{font:inherit;color:inherit}
 .seq-intro{max-width:760px}
 @media (max-width:900px){
   .seq{grid-template-columns:1fr;gap:0}
-  .seq-art{top:64px;height:44vh;z-index:2;background:linear-gradient(var(--pine) 82%,rgba(15,44,29,0));padding-bottom:14px}
+  .seq-art{top:60px;height:46vh;z-index:2;background:linear-gradient(var(--pine) 86%,rgba(15,44,29,0));padding:8px 0 18px;margin-top:-8px}
   .seq-step{min-height:52vh;justify-content:flex-end;padding-bottom:6vh}
   .seq-step h3{font-size:56px}
   .seq-step p{margin-top:12px}
@@ -393,6 +417,7 @@ footer a:hover{color:var(--on)}
         </div>
       </div>
       <div class="hero-art" id="hero-art">
+        <div class="twin" data-cooler="hero2" aria-hidden="true"></div>
         <div data-cooler="hero" role="img" aria-label="A Wicked smart cooler: glass front, lit shelves of drinks, fresh food and protein snacks, with the logo stripes on the side panel."></div>
         <div class="hero-note"><span class="dot"></span><span><b>Open 24/7</b>Restocked from live sales data</span></div>
       </div>
@@ -594,7 +619,20 @@ footer a:hover{color:var(--on)}
     </div>
   </section>
 
-  <section class="band" id="faq" style="padding-top:0">
+  <section class="band paper2" id="about">
+    <div class="wrap about">
+      <div class="duo rv" aria-hidden="true"><span class="ring"></span><span class="bub b1">S</span><span class="bub b2">L</span><span class="stripes"><i></i><i></i><i></i></span></div>
+      <div>
+        <p class="kicker rv">Who we are</p>
+        <blockquote class="rv d1">Two lifelong friends from Southern Maine, on the route ourselves.</blockquote>
+        <p class="lede rv d2">Wicked Micro Markets is Sam Ribeiro and Lucas McChesney. Sam grew up in South Portland and Saco, and Lucas has been like a brother to him since they were kids. We have built and run a business together before, hiring and leading our own team and watching every dollar. Now we are bringing smart, healthier markets to the buildings of Southern Maine, because people here deserve better than candy and soda.</p>
+        <ul class="about-facts rv d3"><li>Based in South Portland</li><li>The owners stock every machine</li><li>Every cooler reports in real time</li></ul>
+        <p class="sig rv d3"><b>Sam and Lucas</b>, co-founders</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="faq">
     <div class="wrap faq-grid">
       <h2 class="h2 rv">What property managers ask us first.</h2>
       <div class="faq">
