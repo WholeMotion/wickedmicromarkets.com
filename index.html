@@ -162,6 +162,17 @@ button{font:inherit;color:inherit}
 .about .sig b{color:var(--ink);font-weight:600}
 @media (max-width:900px){.about{grid-template-columns:1fr}.duo{max-width:300px}}
 
+
+/* Shelves */
+.shelves{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:56px}
+.sh{background:var(--paper-3);border-radius:24px;padding:22px 20px 24px;box-shadow:inset 0 0 0 1px var(--line);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.sh:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:inset 0 0 0 1px var(--line),0 30px 50px -36px rgba(15,32,24,.55)}
+.sh svg{display:block;width:100%;height:auto;border-radius:16px;background:var(--pine);margin-bottom:18px}
+.sh h3{font:600 18px/1.2 var(--text);letter-spacing:-.01em}
+.sh p{color:var(--ink-2);font-size:15px;margin-top:6px}
+.shelves-note{margin-top:22px;color:var(--ink-3);font-size:15px}
+@media (max-width:1000px){.shelves{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:calc(-1*var(--gut));margin-right:calc(-1*var(--gut));padding:4px var(--gut) 18px;scroll-padding-left:var(--gut);scrollbar-width:none}.shelves::-webkit-scrollbar{display:none}.sh{flex:0 0 min(72vw,260px);scroll-snap-align:start}}
+
 /* Bento */
 .bento{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto auto;gap:14px;margin-top:64px}
 .tile{position:relative;border-radius:28px;padding:clamp(24px,2.6vw,36px);background:var(--paper-3);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
@@ -503,6 +514,21 @@ footer a:hover{color:var(--on)}
         <p>Your cost: nothing. Your part: approve a spot near an outlet.<span>Revenue share available for high-volume locations.</span></p>
         <a class="btn" href="#request">Book a free site walk</a>
       </div>
+    </div>
+  </section>
+
+  <section class="band" id="shelves">
+    <div class="wrap">
+      <h2 class="h2 rv">A store-quality shelf, not a snack machine.</h2>
+      <p class="lede rv d1">Glass-front, well lit and stocked like a small grab-and-go shop.</p>
+      <div class="shelves">
+        <div class="sh rv"><svg viewBox="0 0 200 130" aria-hidden="true"><rect x="0" y="104" width="200" height="4" fill="rgba(243,238,226,.25)"/><path d="M28 104 L92 104 L28 52 Z" fill="#E7C589"/><path d="M31 98 L78 98 L31 62 Z" fill="#7FB069"/><path d="M33 92 L66 92 L33 70 Z" fill="#E8634F"/><rect x="104" y="70" width="70" height="34" rx="10" fill="#F3EEE2"/><circle cx="120" cy="70" r="11" fill="#6FAE5B"/><circle cx="140" cy="66" r="10" fill="#8CC66F"/><circle cx="156" cy="72" r="8" fill="#E8634F"/></svg><h3>Fresh food</h3><p>Sandwiches, wraps and salads.</p></div>
+        <div class="sh rv d1"><svg viewBox="0 0 200 130" aria-hidden="true"><rect x="0" y="104" width="200" height="4" fill="rgba(243,238,226,.25)"/><rect x="34" y="58" width="44" height="46" rx="8" fill="#F3EEE2"/><rect x="30" y="52" width="52" height="10" rx="5" fill="#EFB35C"/><rect x="40" y="72" width="32" height="8" rx="4" fill="#E8634F" opacity=".8"/><rect x="92" y="62" width="40" height="42" rx="8" fill="#F3EEE2"/><rect x="88" y="56" width="48" height="10" rx="5" fill="#5CCFD9"/><ellipse cx="156" cy="92" rx="14" ry="12" fill="#F6EBD3"/><ellipse cx="174" cy="94" rx="12" ry="10" fill="#F6EBD3"/></svg><h3>Breakfast</h3><p>Overnight oats, yogurt parfaits and eggs.</p></div>
+        <div class="sh rv d2"><svg viewBox="0 0 200 130" aria-hidden="true"><rect x="0" y="104" width="200" height="4" fill="rgba(243,238,226,.25)"/><rect x="38" y="26" width="12" height="12" rx="3" fill="#E9E4D6"/><rect x="30" y="36" width="28" height="68" rx="10" fill="#5CCFD9"/><rect x="33" y="62" width="22" height="16" rx="2" fill="#F3EEE2"/><rect x="78" y="56" width="28" height="48" rx="5" fill="#E8634F"/><rect x="80" y="56" width="24" height="5" rx="2" fill="#D8D3C6"/><rect x="118" y="56" width="28" height="48" rx="5" fill="#EFB35C"/><rect x="120" y="56" width="24" height="5" rx="2" fill="#D8D3C6"/><rect x="164" y="30" width="12" height="10" rx="3" fill="#DCE9EA"/><rect x="156" y="38" width="28" height="66" rx="10" fill="rgba(160,224,232,.6)"/></svg><h3>Cold drinks</h3><p>Cold brew, sparkling water and sports drinks.</p></div>
+        <div class="sh rv d3"><svg viewBox="0 0 200 130" aria-hidden="true"><rect x="0" y="104" width="200" height="4" fill="rgba(243,238,226,.25)"/><rect x="26" y="90" width="64" height="14" rx="4" fill="#EFB35C"/><rect x="26" y="74" width="64" height="14" rx="4" fill="#E8634F"/><rect x="26" y="58" width="64" height="14" rx="4" fill="#5CCFD9"/><rect x="34" y="62" width="26" height="5" rx="2" fill="#F3EEE2" opacity=".8"/><rect x="110" y="48" width="36" height="56" rx="6" fill="#F3EEE2"/><rect x="110" y="48" width="36" height="12" rx="6" fill="#E8634F"/><rect x="154" y="62" width="30" height="42" rx="6" fill="#EFB35C"/></svg><h3>Protein and better-for-you</h3><p>Protein bars, nuts and lighter options.</p></div>
+        <div class="sh rv d3"><svg viewBox="0 0 200 130" aria-hidden="true"><rect x="0" y="104" width="200" height="4" fill="rgba(243,238,226,.25)"/><path d="M30 104 L36 50 L80 50 L86 104 Z" fill="#E8634F"/><rect x="40" y="62" width="36" height="12" rx="3" fill="#F3EEE2" opacity=".85"/><path d="M98 104 L102 60 L140 60 L144 104 Z" fill="#5CCFD9"/><circle cx="168" cy="92" r="12" fill="#C78A4E"/><circle cx="164" cy="88" r="2" fill="#5A3A1E"/><circle cx="172" cy="94" r="2" fill="#5A3A1E"/><text x="150" y="40" font-family="Unbounded,sans-serif" font-size="14" fill="#EFB35C">24/7</text></svg><h3>Late-night favorites</h3><p>Classic snacks and treats for any hour.</p></div>
+      </div>
+      <p class="shelves-note rv">The mix is tuned to each building from its own sales data. Slow items are swapped out and best sellers stay stocked.</p>
     </div>
   </section>
 
