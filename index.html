@@ -206,6 +206,32 @@ button{font:inherit;color:inherit}
 .inc2-note{margin:28px 0 24px;color:var(--on-2)}
 @media (max-width:900px){.inc2{grid-template-columns:1fr}}
 
+/* Sample host report (the "receipt" for property managers) */
+.rep-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.rep-points{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
+.rep-points li{position:relative;padding-left:36px;color:var(--ink-2)}
+.rep-points li::before{content:"";position:absolute;left:0;top:12px;width:22px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--s1) 0 33%,var(--s2) 33% 66%,var(--s3) 66%)}
+.rep{margin:0;background:var(--paper-3);border-radius:28px;padding:clamp(22px,3vw,34px);box-shadow:inset 0 0 0 1px var(--line),0 40px 80px -50px rgba(15,32,24,.6);transform:rotate(-1deg);transition:transform .5s var(--ease)}
+.rep:hover{transform:rotate(0)}
+.rep-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:18px;border-bottom:1px dashed var(--line-2)}
+.rep-head b{display:block;font:600 20px/1.2 var(--display);letter-spacing:-.04em}
+.rep-head span{font-size:14px;color:var(--ink-3)}
+.rep-tag{flex:none;font:600 12px/1 var(--text);padding:7px 10px;border-radius:999px;background:#FCE7D9;color:var(--orange-ink)}
+.rep-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.rep-kpis div{background:var(--paper);border-radius:16px;padding:14px}
+.rep-kpis b{display:block;font:600 26px/1 var(--display);letter-spacing:-.05em}
+.rep-kpis span{display:block;margin-top:6px;font-size:13px;color:var(--ink-3)}
+.rep h4{margin:0 0 10px;font:600 14px/1 var(--text);color:var(--ink-2)}
+.rep-bars{display:grid;gap:8px;margin-bottom:20px}
+.rep-bar{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center;font-size:14px}
+.rep-bar i{display:block;height:10px;border-radius:10px;background:var(--line)}
+.rep-bar i b{display:block;height:100%;width:calc(var(--w) * 100%);border-radius:10px}
+.rep-bar em{font-style:normal;color:var(--ink-3);text-align:right}
+.rep-note{font-size:14px;color:var(--ink-2);padding:14px;border-radius:14px;background:var(--paper)}
+.rep-foot{margin-top:14px;font-size:13px;color:var(--ink-3)}
+@media (max-width:900px){.rep-wrap{grid-template-columns:1fr}.rep{transform:none}}
+@media (max-width:420px){.rep-kpis{grid-template-columns:1fr 1fr 1fr}.rep-kpis b{font-size:20px}.rep-bar{grid-template-columns:92px 1fr}}
+
 /* Bento */
 .bento{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto auto;gap:14px;margin-top:64px}
 .tile{position:relative;border-radius:28px;padding:clamp(24px,2.6vw,36px);background:var(--paper-3);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
@@ -495,6 +521,37 @@ footer a:hover{color:var(--on)}
         <p class="inc2-note rv d2">Revenue share available for high-volume locations.</p>
         <a class="btn rv d2" href="#fit">See if your property fits</a>
       </div>
+    </div>
+  </section>
+
+  <section class="band" id="report">
+    <div class="wrap rep-wrap">
+      <div>
+        <h2 class="h2 rv">A report you can read in a minute.</h2>
+        <p class="lede rv d1">Every month you get one page showing how your residents or staff use the market. No logins, no spreadsheets.</p>
+        <ul class="rep-points rv d2">
+          <li>What sold, by category and by time of day</li>
+          <li>How often we restocked and cleaned</li>
+          <li>Anything we changed, and why</li>
+        </ul>
+      </div>
+      <figure class="rep rv d1" aria-label="A sample monthly report with example numbers">
+        <div class="rep-head"><div><b>Your building · March</b><span>Monthly market report</span></div><span class="rep-tag">Sample</span></div>
+        <div class="rep-kpis">
+          <div><b>612</b><span>items bought</span></div>
+          <div><b>9</b><span>restock visits</span></div>
+          <div><b>11pm</b><span>busiest hour</span></div>
+        </div>
+        <h4>What sold</h4>
+        <div class="rep-bars">
+          <div class="rep-bar"><span>Cold drinks</span><i><b style="--w:.82;background:var(--s3)"></b></i></div>
+          <div class="rep-bar"><span>Fresh food</span><i><b style="--w:.64;background:var(--s1)"></b></i></div>
+          <div class="rep-bar"><span>Snacks</span><i><b style="--w:.50;background:var(--s2)"></b></i></div>
+          <div class="rep-bar"><span>Breakfast</span><i><b style="--w:.42;background:var(--pine-3)"></b></i></div>
+        </div>
+        <p class="rep-note">We added two more salads after they sold out three weeks running, and swapped a slow chip flavour for protein bars.</p>
+        <figcaption class="rep-foot">Example layout with made-up numbers, not a real site.</figcaption>
+      </figure>
     </div>
   </section>
 
