@@ -79,6 +79,7 @@ button{font:inherit;color:inherit}
 .top{position:fixed;inset:0 0 auto;z-index:60;color:var(--on);transition:background .35s,color .35s,box-shadow .35s}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px;transition:height .35s var(--ease)}
 .logo{position:relative;display:block;width:148px;height:40px}
+.logo::after{content:"";position:absolute;inset:-4px 0}
 .logo img{position:absolute;inset:0;width:100%;height:auto;transition:opacity .3s}
 .logo .lt{opacity:0}
 .nav{display:flex;align-items:center;gap:30px;font:500 15px/1 var(--text)}
@@ -323,6 +324,7 @@ input:focus,select:focus{outline:none;border-color:var(--pine);background:#fff;b
 .ok{background:#DDEFE3;color:var(--ok);padding:16px;border-radius:14px;font-weight:500}
 form.sent label,form.sent .btn,form.sent .fit-note{display:none}
 .privacy{font-size:14px;color:var(--ink-3);line-height:1.5}
+.privacy a{display:inline-block;padding:13px 0;margin:-13px 0}
 @media (max-width:900px){.ask-grid{grid-template-columns:1fr}}
 @media (max-width:560px){form{grid-template-columns:1fr}form .btn{width:100%}}
 
