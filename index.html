@@ -385,7 +385,7 @@ footer a:hover{color:var(--on)}
 .dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:none;transform:translateY(150%);transition:transform .45s var(--ease)}
 .dock .btn{width:100%;box-shadow:0 16px 34px -12px rgba(0,0,0,.5)}
 .dock.show{transform:none}
-@media (max-width:760px){.dock{display:block}}
+@media (max-width:760px){.dock{display:block}footer{padding-bottom:calc(124px + env(safe-area-inset-bottom))}}
 
 /* Reveal */
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
@@ -820,13 +820,14 @@ footer a:hover{color:var(--on)}
   requestAnimationFrame(function () { hero.classList.add('go'); });
 
   /* Header, dock, parallax */
-  var top = d.getElementById('top'), dock = d.getElementById('dock'), req = d.getElementById('request'), fit = d.getElementById('fit'), tapSec = d.getElementById('tap'), ticking = false;
+  var top = d.getElementById('top'), dock = d.getElementById('dock'), req = d.getElementById('request'), fit = d.getElementById('fit'), tapSec = d.getElementById('tap'), ticking = false, lastY = 0, goingUp = false;
   function onScroll() {
     ticking = false;
     var sy = scrollY, vh = innerHeight;
     top.classList.toggle('scrolled', sy > vh * 0.85);
     var r = req.getBoundingClientRect(), q = fit.getBoundingClientRect(), t = tapSec.getBoundingClientRect();
-    dock.classList.toggle('show', sy > vh * 0.8 && r.top > vh && !(q.top < vh && q.bottom > 0) && !(t.top < vh * .5 && t.bottom > vh * .5));
+    var up = sy < lastY - 2; if (Math.abs(sy - lastY) > 2) { goingUp = up; lastY = sy; }
+    dock.classList.toggle('show', goingUp && sy > vh * 0.8 && r.top > vh && !(q.top < vh && q.bottom > 0) && !(t.top < vh * .5 && t.bottom > vh * .5));
     if (!reduce && sy < vh * 1.2) art.style.translate = '0 ' + (sy * 0.12).toFixed(1) + 'px';
   }
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
@@ -840,7 +841,7 @@ footer a:hover{color:var(--on)}
   } else els.forEach(function (el) { el.classList.add('in'); });
 
   /* Number counters */
-  d.querySelectorAll('[data-count]').forEach(function (el) {
+  d.querySelectorAll('.num[data-count]').forEach(function (el) {
     var end = +el.getAttribute('data-count'), small = el.querySelector('small').outerHTML;
     if (reduce || !hasIO) return;
     el.innerHTML = '0' + small;
