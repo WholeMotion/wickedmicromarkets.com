@@ -20,6 +20,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://wickedmicromarkets.com/#business","name":"Wicked Micro Markets","url":"https://wickedmicromarkets.com/","image":"https://wickedmicromarkets.com/share.jpg","logo":"https://wickedmicromarkets.com/icon-180.png","description":"Smart 24/7 micro markets for apartment buildings, workplaces, hotels, gyms and campuses in Greater Portland, Maine. Installed, stocked and serviced at no cost to the property.","areaServed":[{"@type":"City","name":"South Portland, ME"},{"@type":"City","name":"Portland, ME"},{"@type":"City","name":"Scarborough, ME"},{"@type":"City","name":"Gorham, ME"},{"@type":"City","name":"Westbrook, ME"},{"@type":"City","name":"Falmouth, ME"},{"@type":"City","name":"Old Orchard Beach, ME"},{"@type":"City","name":"Saco, ME"},{"@type":"City","name":"Biddeford, ME"}]}</script>
 <meta name="theme-color" content="#0F2C1D">
 <meta name="color-scheme" content="light">
+<link rel="stylesheet" href="kit/scroll-scene.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2C1D'/%3E%3Crect x='12' y='18' width='40' height='7' rx='3.5' fill='%23E8634F'/%3E%3Crect x='12' y='29' width='40' height='7' rx='3.5' fill='%23EFB35C'/%3E%3Crect x='12' y='40' width='40' height='7' rx='3.5' fill='%235CCFD9'/%3E%3C/svg%3E">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-MBSKW4JVMR"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-MBSKW4JVMR');</script>
@@ -31,7 +32,7 @@
 :root{
   --paper:#F3EEE2;--paper-2:#E9E2D1;--paper-3:#FBF8F1;--ink:#0F2018;--ink-2:#46564C;--ink-3:#566259;--line:rgba(15,32,24,.12);--line-2:rgba(15,32,24,.24);
   --pine:#0F2C1D;--pine-2:#173B28;--pine-3:#23533A;--deep:#081A11;--on:#F3EEE2;--on-2:rgba(243,238,226,.7);--on-3:rgba(243,238,226,.6);--pline:rgba(243,238,226,.13);
-  --orange:#F0662A;--orange-ink:#A8421A;--on-orange:#1A0C04;--err:#B3361B;--ok:#1C6B43;
+  --orange:#F0662A;--orange-ink:#B4461A;--on-orange:#1A0C04;--err:#B3361B;--ok:#1C6B43;
   --s1:#E8634F;--s2:#EFB35C;--s3:#5CCFD9;
   --ease:cubic-bezier(.2,.75,.1,1);--wrap:1240px;--gut:clamp(20px,4.5vw,56px);
   --display:"Unbounded","Instrument Sans",system-ui,sans-serif;--text:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -165,7 +166,6 @@ button{font:inherit;color:inherit}
 
 /* Shelves */
 .shelves{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:56px}
-.shelves:focus-visible{outline:2px solid var(--orange);outline-offset:4px;border-radius:24px}
 .sh{background:var(--paper-3);border-radius:24px;padding:22px 20px 24px;box-shadow:inset 0 0 0 1px var(--line);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
 .sh:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:inset 0 0 0 1px var(--line),0 30px 50px -36px rgba(15,32,24,.55)}
 .sh svg{display:block;width:100%;height:auto;border-radius:16px;background:var(--pine);margin-bottom:18px}
@@ -173,6 +173,38 @@ button{font:inherit;color:inherit}
 .sh p{color:var(--ink-2);font-size:15px;margin-top:6px}
 .shelves-note{margin-top:22px;color:var(--ink-3);font-size:15px}
 @media (max-width:1000px){.shelves{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:calc(-1*var(--gut));margin-right:calc(-1*var(--gut));padding:4px var(--gut) 18px;scroll-padding-left:var(--gut);scrollbar-width:none}.shelves::-webkit-scrollbar{display:none}.sh{flex:0 0 min(72vw,260px);scroll-snap-align:start}}
+
+
+/* Preview: brand scene (kit) */
+:root{--scene-bg:#0F2C1D;--scene-ink:#F3EEE2;--scene-mono:var(--text)}
+.scene__title{font-family:var(--display);font-weight:600;letter-spacing:-.05em;line-height:1}
+.scene__beat .btn{margin-top:8px}
+.scene__hint{text-transform:none;letter-spacing:.04em;font-size:14px}
+.family{color:var(--ink);background:var(--paper)}
+.scene__beat{z-index:2}
+@media (min-width:901px){
+  .scene__beat--side{left:max(5vw,calc((100vw - 1240px)/2 + 56px));bottom:auto;top:50%;width:min(30vw,420px);text-align:left;transform:translate(0,calc(-50% + 16px))}
+  .scene__beat--side.is-on{transform:translate(0,-50%)}
+  .scene__beat--side .scene__title{font-size:clamp(34px,3.6vw,54px)}
+  .scene__beat--side .scene__text{margin-left:0}
+}
+@media (max-width:900px){
+  .scene__stage::after{content:"";position:absolute;inset:auto 0 0;height:48%;background:linear-gradient(rgba(15,44,29,0),rgba(8,26,17,.92) 55%);pointer-events:none;z-index:1}
+  .scene__beat--side .scene__title{font-size:clamp(30px,8vw,44px)}
+}
+
+
+/* v2: statement and condensed included */
+.statement{padding:clamp(88px,11vw,150px) 0}
+.statement .stripes{width:72px;gap:6px;margin-bottom:32px}.statement .stripes i{height:7px}
+.say{font:600 clamp(30px,4.4vw,64px)/1.08 var(--display);letter-spacing:-.05em;max-width:22ch;text-wrap:balance}
+.say-sub{margin-top:28px;font-size:clamp(18px,1.6vw,22px);color:var(--ink-2);max-width:48ch}
+.inc2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:start}
+.inc2-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--pline)}
+.inc2-list li{position:relative;padding:20px 0 20px 40px;border-bottom:1px solid var(--pline);font-size:clamp(17px,1.4vw,19px);color:var(--on)}
+.inc2-list li::before{content:"";position:absolute;left:0;top:30px;width:22px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--s1) 0 33%,var(--s2) 33% 66%,var(--s3) 66%)}
+.inc2-note{margin:28px 0 24px;color:var(--on-2)}
+@media (max-width:900px){.inc2{grid-template-columns:1fr}}
 
 /* Bento */
 .bento{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto auto;gap:14px;margin-top:64px}
@@ -188,7 +220,7 @@ button{font:inherit;color:inherit}
 .tile.big p{color:var(--on-2)}
 .tile.big .stripes{width:120px;gap:7px}.tile.big .stripes i{height:9px}
 .tile.or{background:var(--orange);color:var(--on-orange);box-shadow:none}
-.tile.or p{color:rgba(26,12,4,.85)}
+.tile.or p{color:rgba(26,12,4,.75)}
 .tile.wide{grid-column:span 2;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .tile.wide .twins{flex:none;display:flex;gap:8px;align-items:flex-end}
 .tile.wide .twins svg{width:64px;height:auto}
@@ -408,8 +440,7 @@ footer a:hover{color:var(--on)}
   <div class="wrap">
     <a class="logo" href="#main" aria-label="Wicked Micro Markets, back to the top"><img class="dk" src="logo-dark.webp" width="440" height="120" alt=""><img class="lt" src="logo.webp" width="440" height="120" alt="Wicked Micro Markets"></a>
     <nav class="nav" aria-label="Main">
-      <a href="#how">How it works</a>
-      <a href="#included">What’s included</a>
+      <a href="#included">What we do</a>
       <a href="#fit">Is it a fit?</a>
       <a href="#towns">Where we go</a>
       <a class="btn" href="#request">Free site walk</a>
@@ -418,154 +449,56 @@ footer a:hover{color:var(--on)}
 </header>
 
 <main id="main">
-  <section class="hero" id="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <h1><span><b>A fresh market</b></span><span><b>in your building.</b></span><span><b>Free to host.</b></span></h1>
-        <p class="lede fade">We install, stock and service a 24/7 self-checkout market for your residents, staff or members. You give us a spot and an outlet. We handle everything else.</p>
-        <div class="cta fade">
-          <a class="btn" href="#fit">See if your property fits</a>
-          <a class="quiet" href="#tap">Watch how it works</a>
-        </div>
+  <section class="scene" id="hero" data-frames="frames/f_{n}.webp" data-frames-small="frames-sm/f_{n}.webp" data-count="72" data-pad="3" data-length="320">
+    <div class="scene__stage">
+      <canvas class="scene__canvas" aria-hidden="true"></canvas>
+      <div class="scene__beat scene__beat--top" data-from="0" data-to="0.26">
+        <h1 class="scene__title">Hundreds of people in your building. Nothing open after 5.</h1>
+        <p class="scene__text">Dorms, night shifts and lobbies with nothing good to eat.</p>
       </div>
-      <div class="hero-art" id="hero-art">
-        <div class="twin" data-cooler="hero2" aria-hidden="true"></div>
-        <div data-cooler="hero" role="img" aria-label="A Wicked smart cooler: glass front, lit shelves of drinks, fresh food and protein snacks, with the logo stripes on the side panel."></div>
-        <div class="hero-note"><span class="dot"></span><span><b>Open 24/7</b>Restocked from live sales data</span></div>
+      <div class="scene__beat scene__beat--side" data-from="0.32" data-to="0.7">
+        <h2 class="scene__title">We put a fresh market right inside.</h2>
+        <p class="scene__text">Installed, stocked and serviced by us. Free to host.</p>
       </div>
+      <div class="scene__beat scene__beat--side" data-from="0.78" data-to="1">
+        <h2 class="scene__title">Tap. Open. Take. Go.</h2>
+        <p class="scene__text"><a class="btn" href="#fit">See if your property fits</a></p>
+      </div>
+      <span class="scene__hint">Scroll</span>
     </div>
-    <span class="scroll-cue" aria-hidden="true"></span>
   </section>
 
-  <section class="band" id="why">
+  <section class="band statement" id="why">
     <div class="wrap">
-      <h2 class="h2 rv">Everything a café gives your building. None of the cost.</h2>
-      <p class="lede rv d1">A café costs money and closes at night. An old vending machine swallows coins and sits half empty. A Wicked market is a small store that never closes, with no lease, no staff and nothing to buy.</p>
-      <div class="bento">
-        <div class="tile big rv">
-          <span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>
-          <div><span class="num">$0</span><h3>Free to host</h3><p>We own the coolers and pay for delivery, installation, stocking, cleaning, repairs and insurance.</p></div>
-        </div>
-        <div class="tile rv d1"><span class="num">1<small> outlet</small></span><h3>All it needs from you</h3><p>A standard outlet and a few feet of floor.</p></div>
-        <div class="tile or rv d2"><span class="num" data-count="24">24<small>/7</small></span><h3>Never closes</h3><p>Card and phone checkout, every hour of every day.</p></div>
-        <div class="tile rv d1"><span class="num">2–4<small> wks</small></span><h3>From yes to open</h3><p>Installed and fully stocked in 2 to 4 weeks.</p></div>
-        <div class="tile rv d2"><span class="num" data-count="60">60<small> days</small></span><h3>Trial period</h3><p>Every new location starts with a trial and a sales report at the end.</p></div>
-        <div class="tile wide rv">
-          <div><h3 style="margin-top:0;font:600 clamp(22px,2.2vw,30px)/1.15 var(--display);letter-spacing:-.04em">Most sites get two coolers side by side.</h3><p>One for fresh food, one for drinks and snacks. Smaller sites can start with one.</p></div>
-          <div class="twins" aria-hidden="true">
-            <svg viewBox="0 0 60 100"><rect x="2" y="2" width="56" height="96" rx="8" fill="#0F2C1D"/><rect x="8" y="14" width="34" height="76" rx="4" fill="#0A1C13"/><rect x="11" y="26" width="28" height="3" rx="1.5" fill="#E8634F"/><rect x="11" y="44" width="28" height="3" rx="1.5" fill="#EFB35C"/><rect x="11" y="62" width="28" height="3" rx="1.5" fill="#5CCFD9"/><rect x="47" y="30" width="3" height="50" rx="1.5" fill="#EFB35C"/></svg>
-            <svg viewBox="0 0 60 100"><rect x="2" y="2" width="56" height="96" rx="8" fill="#0F2C1D"/><rect x="8" y="14" width="34" height="76" rx="4" fill="#0A1C13"/><rect x="11" y="26" width="28" height="3" rx="1.5" fill="#5CCFD9"/><rect x="11" y="44" width="28" height="3" rx="1.5" fill="#E8634F"/><rect x="11" y="62" width="28" height="3" rx="1.5" fill="#EFB35C"/><rect x="47" y="30" width="3" height="50" rx="1.5" fill="#5CCFD9"/></svg>
-          </div>
-        </div>
-      </div>
+      <span class="stripes rv" aria-hidden="true"><i></i><i></i><i></i></span>
+      <p class="say rv d1">It costs your building nothing. We install it in 2 to 4 weeks, most sites get two coolers side by side, and it never closes.</p>
+      <p class="say-sub rv d2">Every new site starts with a 60-day trial. Apartments, workplaces, hotels, gyms and campuses from Falmouth to Biddeford.</p>
     </div>
   </section>
 
-  <section class="band pine" id="tap">
-    <div class="wrap">
-      <div class="seq-intro">
-        <p class="kicker rv">For your residents, staff and members</p>
-        <h2 class="h2 rv d1">Shopping takes about ten seconds.</h2>
-      </div>
-      <div class="seq">
-        <div class="seq-art"><div data-cooler="seq" role="img" aria-label="The cooler showing each step as you scroll: tap, open, take, go."></div></div>
-        <div class="seq-steps">
-          <div class="seq-step" data-step="0"><span class="n">Step 1</span><h3>Tap</h3><p>Tap a card or phone on the reader. The door unlocks.</p></div>
-          <div class="seq-step" data-step="1"><span class="n">Step 2</span><h3>Open</h3><p>Open the door. Everything is right there, chilled and fresh.</p></div>
-          <div class="seq-step" data-step="2"><span class="n">Step 3</span><h3>Take</h3><p>Take what you want. Cameras and sensors see what you picked.</p></div>
-          <div class="seq-step" data-step="3"><span class="n">Step 4</span><h3>Go</h3><p>Close the door and go. Your card is charged and a receipt is sent.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="band" id="how">
-    <div class="wrap road-grid">
-      <div class="road-head">
-        <p class="kicker rv">For your property</p>
-        <h2 class="h2 rv d1">From first call to open market in four steps.</h2>
-      </div>
-      <ol class="road">
-        <li class="rv"><span class="k">1</span><div><h3>A free site walk</h3><p>We visit, look at your space, traffic and hours, and tell you honestly whether a market fits and which setup makes sense.</p><span class="when">About 30 minutes</span></div></li>
-        <li class="rv"><span class="k">2</span><div><h3>A one-page agreement</h3><p>Placement, term, insurance and removal in plain language. No fine print and nothing to buy.</p><span class="when">Plain English</span></div></li>
-        <li class="rv"><span class="k">3</span><div><h3>We install and stock it</h3><p>We deliver the coolers, set them up and fill them. It plugs into a standard outlet, with no construction. Most sites get two coolers side by side.</p><span class="when">2 to 4 weeks</span></div></li>
-        <li class="rv"><span class="k">4</span><div><h3>We run it</h3><p>Restocking from live sales data, cleaning, refunds and support are all on us. You get a monthly report on how people use it.</p><span class="when">Every week after</span></div></li>
-      </ol>
-    </div>
-  </section>
+
+
 
   <section class="band pine" id="included">
-    <div class="wrap">
-      <div class="inc-head">
-        <h2 class="h2 rv">Everything is included. You don’t buy anything.</h2>
-        <p class="lede rv d1" style="margin-top:0">This is exactly what your property gets when a Wicked market goes in.</p>
-      </div>
-      <ul class="inc-list" id="inc-list">
-        <li class="rv" data-ic="cooler"><h3>Smart coolers</h3><p>Commercial glass-front coolers with camera and sensor checkout, sized to your foot traffic.</p></li>
-        <li class="rv d1" data-ic="truck"><h3>Delivery and install</h3><p>Placed and set up by our own team. One standard outlet is all it needs.</p></li>
-        <li class="rv d2" data-ic="basket"><h3>Stock picked for you</h3><p>Fresh grab-and-go food, breakfast, cold drinks and snacks, matched to your people.</p></li>
-        <li class="rv" data-ic="chart"><h3>Restocked from live data</h3><p>Every cooler reports stock as it sells, so we refill before things run out.</p></li>
-        <li class="rv d1" data-ic="wrench"><h3>Cleaning and repairs</h3><p>We keep it clean, full and working. If something needs attention, we handle it.</p></li>
-        <li class="rv d2" data-ic="card"><h3>Payments and refunds</h3><p>Card and phone checkout. Questions come to us, never to your front desk.</p></li>
-        <li class="rv" data-ic="shield"><h3>Insurance certificate</h3><p>General liability coverage, with a certificate of insurance for your property.</p></li>
-        <li class="rv d1" data-ic="report"><h3>Monthly report</h3><p>See how residents or staff use the amenity, in plain numbers.</p></li>
-        <li class="rv d2" data-ic="screen"><h3>Your spot on the screen</h3><p>A free spot in the cooler’s screen loop for your own news, events or welcome message.</p></li>
-      </ul>
-      <div class="inc-foot rv">
-        <p>Your cost: nothing. Your part: approve a spot near an outlet.<span>Revenue share available for high-volume locations.</span></p>
-        <a class="btn" href="#request">Book a free site walk</a>
+    <div class="wrap inc2">
+      <h2 class="h2 rv">You approve a spot near an outlet. We handle everything else.</h2>
+      <div>
+        <ul class="inc2-list rv d1">
+          <li>Smart coolers, delivered and installed by our own team</li>
+          <li>Fresh food, breakfast, cold drinks and snacks picked for your building</li>
+          <li>Restocked from live sales data, before anything runs out</li>
+          <li>Cleaned, repaired and insured, with a certificate for your property</li>
+          <li>Payments, refunds and questions come to us, never your front desk</li>
+          <li>A monthly report, and a free spot on the cooler screen for your own news</li>
+        </ul>
+        <p class="inc2-note rv d2">Revenue share available for high-volume locations.</p>
+        <a class="btn rv d2" href="#fit">See if your property fits</a>
       </div>
     </div>
   </section>
 
-  <section class="band" id="shelves">
-    <div class="wrap">
-      <h2 class="h2 rv">A store-quality shelf, not a snack machine.</h2>
-      <p class="lede rv d1">Glass-front, well lit and stocked like a small grab-and-go shop.</p>
-      <div class="shelves" tabindex="0" role="region" aria-label="What is on the shelves (scroll sideways)">
-        <div class="sh rv"><svg viewBox="0 0 200 130" aria-hidden="true"><rect x="0" y="104" width="200" height="4" fill="rgba(243,238,226,.25)"/><path d="M28 104 L92 104 L28 52 Z" fill="#E7C589"/><path d="M31 98 L78 98 L31 62 Z" fill="#7FB069"/><path d="M33 92 L66 92 L33 70 Z" fill="#E8634F"/><rect x="104" y="70" width="70" height="34" rx="10" fill="#F3EEE2"/><circle cx="120" cy="70" r="11" fill="#6FAE5B"/><circle cx="140" cy="66" r="10" fill="#8CC66F"/><circle cx="156" cy="72" r="8" fill="#E8634F"/></svg><h3>Fresh food</h3><p>Sandwiches, wraps and salads.</p></div>
-        <div class="sh rv d1"><svg viewBox="0 0 200 130" aria-hidden="true"><rect x="0" y="104" width="200" height="4" fill="rgba(243,238,226,.25)"/><rect x="34" y="58" width="44" height="46" rx="8" fill="#F3EEE2"/><rect x="30" y="52" width="52" height="10" rx="5" fill="#EFB35C"/><rect x="40" y="72" width="32" height="8" rx="4" fill="#E8634F" opacity=".8"/><rect x="92" y="62" width="40" height="42" rx="8" fill="#F3EEE2"/><rect x="88" y="56" width="48" height="10" rx="5" fill="#5CCFD9"/><ellipse cx="156" cy="92" rx="14" ry="12" fill="#F6EBD3"/><ellipse cx="174" cy="94" rx="12" ry="10" fill="#F6EBD3"/></svg><h3>Breakfast</h3><p>Overnight oats, yogurt parfaits and eggs.</p></div>
-        <div class="sh rv d2"><svg viewBox="0 0 200 130" aria-hidden="true"><rect x="0" y="104" width="200" height="4" fill="rgba(243,238,226,.25)"/><rect x="38" y="26" width="12" height="12" rx="3" fill="#E9E4D6"/><rect x="30" y="36" width="28" height="68" rx="10" fill="#5CCFD9"/><rect x="33" y="62" width="22" height="16" rx="2" fill="#F3EEE2"/><rect x="78" y="56" width="28" height="48" rx="5" fill="#E8634F"/><rect x="80" y="56" width="24" height="5" rx="2" fill="#D8D3C6"/><rect x="118" y="56" width="28" height="48" rx="5" fill="#EFB35C"/><rect x="120" y="56" width="24" height="5" rx="2" fill="#D8D3C6"/><rect x="164" y="30" width="12" height="10" rx="3" fill="#DCE9EA"/><rect x="156" y="38" width="28" height="66" rx="10" fill="rgba(160,224,232,.6)"/></svg><h3>Cold drinks</h3><p>Cold brew, sparkling water and sports drinks.</p></div>
-        <div class="sh rv d3"><svg viewBox="0 0 200 130" aria-hidden="true"><rect x="0" y="104" width="200" height="4" fill="rgba(243,238,226,.25)"/><rect x="26" y="90" width="64" height="14" rx="4" fill="#EFB35C"/><rect x="26" y="74" width="64" height="14" rx="4" fill="#E8634F"/><rect x="26" y="58" width="64" height="14" rx="4" fill="#5CCFD9"/><rect x="34" y="62" width="26" height="5" rx="2" fill="#F3EEE2" opacity=".8"/><rect x="110" y="48" width="36" height="56" rx="6" fill="#F3EEE2"/><rect x="110" y="48" width="36" height="12" rx="6" fill="#E8634F"/><rect x="154" y="62" width="30" height="42" rx="6" fill="#EFB35C"/></svg><h3>Protein and better-for-you</h3><p>Protein bars, nuts and lighter options.</p></div>
-        <div class="sh rv d3"><svg viewBox="0 0 200 130" aria-hidden="true"><rect x="0" y="104" width="200" height="4" fill="rgba(243,238,226,.25)"/><path d="M30 104 L36 50 L80 50 L86 104 Z" fill="#E8634F"/><rect x="40" y="62" width="36" height="12" rx="3" fill="#F3EEE2" opacity=".85"/><path d="M98 104 L102 60 L140 60 L144 104 Z" fill="#5CCFD9"/><circle cx="168" cy="92" r="12" fill="#C78A4E"/><circle cx="164" cy="88" r="2" fill="#5A3A1E"/><circle cx="172" cy="94" r="2" fill="#5A3A1E"/><text x="150" y="40" font-family="Unbounded,sans-serif" font-size="14" fill="#EFB35C">24/7</text></svg><h3>Late-night favorites</h3><p>Classic snacks and treats for any hour.</p></div>
-      </div>
-      <p class="shelves-note rv">The mix is tuned to each building from its own sales data. Slow items are swapped out and best sellers stay stocked.</p>
-    </div>
-  </section>
 
-  <section class="band" id="who">
-    <div class="wrap">
-      <h2 class="h2 rv">Built for the places people live, work and train.</h2>
-      <ul class="who-list">
-        <li class="rv"><h3>Apartment communities</h3><p>A lobby or clubhouse market residents use every day. An amenity you can show on tours and point to at renewal.</p><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span></li>
-        <li class="rv"><h3>Workplaces and hotels</h3><p>Fresh food for every shift, including the ones your cafeteria doesn’t cover, at no cost to the company.</p><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span></li>
-        <li class="rv"><h3>Gyms and studios</h3><p>Protein, cold drinks and recovery snacks right where members finish their workout.</p><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span></li>
-        <li class="rv"><h3>Campuses</h3><p>A late-night market in the residence hall for when dining is closed and finals are not.</p><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span></li>
-      </ul>
-      <div class="vs">
-        <div class="vs-col old rv">
-          <h3>A typical vending machine</h3>
-          <ul>
-            <li><b>Inside</b><span>Chips, candy and soda behind coils</span></li>
-            <li><b>Shopping</b><span>Punch a code and hope it drops</span></li>
-            <li><b>Paying</b><span>Often cash and coins</span></li>
-            <li><b>Restocking</b><span>Fixed schedule, empty slots in between</span></li>
-            <li><b>Problems</b><span>Often land on your front desk</span></li>
-          </ul>
-        </div>
-        <div class="vs-col new rv d1">
-          <h3><span class="stripes" style="width:34px;gap:3px" aria-hidden="true"><i style="height:4px"></i><i style="height:4px"></i><i style="height:4px"></i></span>A Wicked micro market</h3>
-          <ul>
-            <li><b>Inside</b><span>Fresh food, breakfast, healthy options, cold drinks and snacks</span></li>
-            <li><b>Shopping</b><span>Tap, open the door, take what you want, go</span></li>
-            <li><b>Paying</b><span>Card and phone, charged automatically</span></li>
-            <li><b>Restocking</b><span>Planned from live stock data before items run out</span></li>
-            <li><b>Problems</b><span>Handled by us, with our contact details on every cooler</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section class="band paper2" id="fit">
     <div class="wrap quiz-band">
@@ -650,10 +583,9 @@ footer a:hover{color:var(--on)}
     <div class="wrap about">
       <div class="duo rv" aria-hidden="true"><span class="ring"></span><span class="bub b1">S</span><span class="bub b2">L</span><span class="stripes"><i></i><i></i><i></i></span></div>
       <div>
-        <p class="kicker rv">Who we are</p>
         <blockquote class="rv d1">Two lifelong friends from Southern Maine, on the route ourselves.</blockquote>
         <p class="lede rv d2">Wicked Micro Markets is Sam Ribeiro and Lucas McChesney. Sam grew up in South Portland and Saco, and Lucas has been like a brother to him since they were kids. We have built and run a business together before, hiring and leading our own team and watching every dollar. Now we are bringing smart, healthier markets to the buildings of Southern Maine, because people here deserve better than candy and soda.</p>
-        <ul class="about-facts rv d3"><li>Based in South Portland</li><li>The owners stock every machine</li><li>Every cooler reports in real time</li></ul>
+        <ul class="about-facts rv d3"><li>Based in South Portland</li><li>We stock every cooler ourselves</li><li>Most stops within 25 minutes of the Maine Mall</li></ul>
         <p class="sig rv d3"><b>Sam and Lucas</b>, co-founders</p>
       </div>
     </div>
@@ -661,15 +593,15 @@ footer a:hover{color:var(--on)}
 
   <section class="band" id="faq">
     <div class="wrap faq-grid">
-      <h2 class="h2 rv">What property managers ask us first.</h2>
+      <h2 class="h2 rv">The four things property managers ask first.</h2>
       <div class="faq">
         <details class="rv"><summary>Does it really cost the property nothing?<i aria-hidden="true"></i></summary><p>Yes. We own the coolers and pay for delivery, installation, stocking, restocking, cleaning, repairs and insurance. We earn from what people buy, so you never get an invoice from us.</p></details>
         <details class="rv"><summary>What do you need from us?<i aria-hidden="true"></i></summary><p>An indoor spot near a standard outlet with a few feet of floor, plus access for our team to restock. We confirm the exact spot, power and Wi-Fi or cell signal on the free site walk.</p></details>
         <details class="rv"><summary>How long until it’s open?<i aria-hidden="true"></i></summary><p>Usually 2 to 4 weeks from the signed agreement to an open, fully stocked market.</p></details>
-        <details class="rv"><summary>How many coolers will we get?<i aria-hidden="true"></i></summary><p>Most sites get two coolers side by side: one for fresh food and one for drinks and snacks. Smaller sites can start with one, and we add a second when sales show the need.</p></details>
-        <details class="rv"><summary>What if it isn’t a good fit?<i aria-hidden="true"></i></summary><p>Every new location starts with a 60-day trial and a sales report at the end. The one-page agreement spells out the term and how removal works.</p></details>
+        
+        
         <details class="rv"><summary>Who handles refunds or a broken cooler?<i aria-hidden="true"></i></summary><p>We do. Every cooler shows how to reach us, and refunds go through our payment system. Your staff never has to deal with a machine issue.</p></details>
-        <details class="rv"><summary>Do you offer a revenue share?<i aria-hidden="true"></i></summary><p>Revenue share available for high-volume locations, based on real sales once the market is running. Most properties simply take the market as a free amenity.</p></details>
+        
       </div>
     </div>
   </section>
@@ -677,7 +609,6 @@ footer a:hover{color:var(--on)}
   <section class="band pine" id="request">
     <div class="wrap ask-grid">
       <div>
-        <p class="kicker rv">Free site walk</p>
         <h2 class="h2 rv d1">Give your building a market that never closes.</h2>
         <p class="lede rv d2">Tell us about your space. We’ll set up a short site walk, tell you honestly whether a market fits, and recommend the right setup.</p>
         <ul class="ask-list rv d3">
@@ -744,7 +675,7 @@ footer a:hover{color:var(--on)}
   </div>
 </footer>
 
-<aside class="dock" id="dock" aria-label="Free site walk"><a class="btn" href="#request">Get a free site walk</a></aside>
+<div class="dock" id="dock"><a class="btn" href="#request">Get a free site walk</a></div>
 
 <script>
 /* Loads the form script next to this page, whether the address ends in /wicked-micro-markets, /wicked-micro-markets/ or is a domain root. */
@@ -813,23 +744,23 @@ footer a:hover{color:var(--on)}
     return o.join('');
   }
   d.querySelectorAll('[data-cooler]').forEach(function (el) { el.innerHTML = cooler('c' + el.getAttribute('data-cooler')); });
-  var heroC = d.querySelector('[data-cooler="hero"] .cooler'), seqC = d.querySelector('[data-cooler="seq"] .cooler');
+  var heroC = d.querySelector('[data-cooler="hero"] .cooler') || document.createElementNS('http://www.w3.org/2000/svg','svg'), seqC = d.querySelector('[data-cooler="seq"] .cooler');
   heroC.setAttribute('data-step', '-1');
 
   /* Hero entrance */
   var hero = d.getElementById('hero'), art = d.getElementById('hero-art');
-  requestAnimationFrame(function () { hero.classList.add('go'); });
+  requestAnimationFrame(function () { if (hero) hero.classList.add('go'); });
 
   /* Header, dock, parallax */
-  var top = d.getElementById('top'), dock = d.getElementById('dock'), req = d.getElementById('request'), fit = d.getElementById('fit'), tapSec = d.getElementById('tap'), ticking = false, lastY = 0, goingUp = false;
+  var top = d.getElementById('top'), dock = d.getElementById('dock'), req = d.getElementById('request'), fit = d.getElementById('fit'), tapSec = d.getElementById('tap') || d.createElement('div'), ticking = false, lastY = 0, goingUp = false;
   function onScroll() {
     ticking = false;
     var sy = scrollY, vh = innerHeight;
-    top.classList.toggle('scrolled', sy > vh * 0.85);
+    top.classList.toggle('scrolled', hero ? hero.getBoundingClientRect().bottom < 70 : sy > vh * 0.85);
     var r = req.getBoundingClientRect(), q = fit.getBoundingClientRect(), t = tapSec.getBoundingClientRect();
     var up = sy < lastY - 2; if (Math.abs(sy - lastY) > 2) { goingUp = up; lastY = sy; }
     dock.classList.toggle('show', goingUp && sy > vh * 0.8 && r.top > vh && !(q.top < vh && q.bottom > 0) && !(t.top < vh * .5 && t.bottom > vh * .5));
-    if (!reduce && sy < vh * 1.2) art.style.translate = '0 ' + (sy * 0.12).toFixed(1) + 'px';
+    if (art && !reduce && sy < vh * 1.2) art.style.translate = '0 ' + (sy * 0.12).toFixed(1) + 'px';
   }
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
@@ -857,6 +788,7 @@ footer a:hover{color:var(--on)}
   /* Tap, Open, Take, Go as you scroll */
   var MSG = [['UNLOCKED', ''], ['TAKE WHAT', 'YOU LIKE'], ['GOT IT', ''], ['PAID', 'RECEIPT SENT']];
   function setStep(i) {
+    if (!seqC) return;
     seqC.setAttribute('data-step', i);
     var m = seqC.querySelectorAll('.msg'); m[0].textContent = MSG[i][0]; m[1].textContent = MSG[i][1];
     d.querySelectorAll('.seq-step').forEach(function (s) { s.classList.toggle('on', +s.getAttribute('data-step') === i); });
@@ -959,5 +891,6 @@ footer a:hover{color:var(--on)}
   pick(0);
 })();
 </script>
+<script src="kit/scroll-scene.js"></script>
 </body>
 </html>

@@ -1,0 +1,30 @@
+/* Scroll scene: layout for scroll-scene.js. Colours come from the site's own variables. */
+.scene { position: relative; height: var(--scene-length, 300vh); }
+.scene__stage {
+  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+  display: grid; place-items: center; background: var(--scene-bg, #0b0809);
+}
+.scene__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.scene__beat {
+  position: absolute; left: 50%; bottom: 12vh; transform: translate(-50%, 16px);
+  width: min(92vw, 820px); text-align: center; color: var(--scene-ink, #f6f1ea);
+  opacity: 0; transition: opacity .6s cubic-bezier(.2,.8,.2,1), transform .6s cubic-bezier(.2,.8,.2,1);
+  pointer-events: none; text-shadow: 0 2px 24px rgba(0,0,0,.55);
+}
+.scene__beat.is-on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.scene__beat--top { top: 14vh; bottom: auto; }
+.scene__kicker { font: 600 12px/1.4 var(--scene-mono, ui-monospace, monospace); letter-spacing: .22em; text-transform: uppercase; opacity: .75; margin: 0 0 12px; }
+.scene__title { font-size: clamp(34px, 6vw, 76px); line-height: 1.02; letter-spacing: -.02em; margin: 0; font-weight: 700; }
+.scene__text { font-size: clamp(16px, 1.6vw, 20px); line-height: 1.55; margin: 14px auto 0; max-width: 560px; opacity: .88; }
+.scene__hint {
+  position: absolute; bottom: 4vh; left: 50%; transform: translateX(-50%);
+  font: 600 11px/1 var(--scene-mono, ui-monospace, monospace); letter-spacing: .24em; text-transform: uppercase;
+  color: var(--scene-ink, #f6f1ea); opacity: .6; animation: scene-hint 2.4s ease-in-out infinite;
+}
+@keyframes scene-hint { 0%,100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 6px); } }
+/* Reduced motion: a still picture with all the words stacked underneath. */
+.scene--still { height: auto; }
+.scene--still .scene__stage { position: relative; height: 70vh; }
+.scene--still .scene__beat { position: relative; left: auto; bottom: auto; transform: none; margin: 18px auto; }
+.scene--still .scene__hint { display: none; }
+@media (prefers-reduced-motion: reduce) { .scene__hint { animation: none; } }
