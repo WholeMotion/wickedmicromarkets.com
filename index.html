@@ -31,7 +31,7 @@
 :root{
   --paper:#F3EEE2;--paper-2:#E9E2D1;--paper-3:#FBF8F1;--ink:#0F2018;--ink-2:#46564C;--ink-3:#566259;--line:rgba(15,32,24,.12);--line-2:rgba(15,32,24,.24);
   --pine:#0F2C1D;--pine-2:#173B28;--pine-3:#23533A;--deep:#081A11;--on:#F3EEE2;--on-2:rgba(243,238,226,.7);--on-3:rgba(243,238,226,.6);--pline:rgba(243,238,226,.13);
-  --orange:#F0662A;--orange-ink:#B4461A;--on-orange:#1A0C04;--err:#B3361B;--ok:#1C6B43;
+  --orange:#F0662A;--orange-ink:#A8421A;--on-orange:#1A0C04;--err:#B3361B;--ok:#1C6B43;
   --s1:#E8634F;--s2:#EFB35C;--s3:#5CCFD9;
   --ease:cubic-bezier(.2,.75,.1,1);--wrap:1240px;--gut:clamp(20px,4.5vw,56px);
   --display:"Unbounded","Instrument Sans",system-ui,sans-serif;--text:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -165,6 +165,7 @@ button{font:inherit;color:inherit}
 
 /* Shelves */
 .shelves{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:56px}
+.shelves:focus-visible{outline:2px solid var(--orange);outline-offset:4px;border-radius:24px}
 .sh{background:var(--paper-3);border-radius:24px;padding:22px 20px 24px;box-shadow:inset 0 0 0 1px var(--line);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
 .sh:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:inset 0 0 0 1px var(--line),0 30px 50px -36px rgba(15,32,24,.55)}
 .sh svg{display:block;width:100%;height:auto;border-radius:16px;background:var(--pine);margin-bottom:18px}
@@ -187,7 +188,7 @@ button{font:inherit;color:inherit}
 .tile.big p{color:var(--on-2)}
 .tile.big .stripes{width:120px;gap:7px}.tile.big .stripes i{height:9px}
 .tile.or{background:var(--orange);color:var(--on-orange);box-shadow:none}
-.tile.or p{color:rgba(26,12,4,.75)}
+.tile.or p{color:rgba(26,12,4,.85)}
 .tile.wide{grid-column:span 2;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .tile.wide .twins{flex:none;display:flex;gap:8px;align-items:flex-end}
 .tile.wide .twins svg{width:64px;height:auto}
@@ -521,7 +522,7 @@ footer a:hover{color:var(--on)}
     <div class="wrap">
       <h2 class="h2 rv">A store-quality shelf, not a snack machine.</h2>
       <p class="lede rv d1">Glass-front, well lit and stocked like a small grab-and-go shop.</p>
-      <div class="shelves">
+      <div class="shelves" tabindex="0" role="region" aria-label="What is on the shelves (scroll sideways)">
         <div class="sh rv"><svg viewBox="0 0 200 130" aria-hidden="true"><rect x="0" y="104" width="200" height="4" fill="rgba(243,238,226,.25)"/><path d="M28 104 L92 104 L28 52 Z" fill="#E7C589"/><path d="M31 98 L78 98 L31 62 Z" fill="#7FB069"/><path d="M33 92 L66 92 L33 70 Z" fill="#E8634F"/><rect x="104" y="70" width="70" height="34" rx="10" fill="#F3EEE2"/><circle cx="120" cy="70" r="11" fill="#6FAE5B"/><circle cx="140" cy="66" r="10" fill="#8CC66F"/><circle cx="156" cy="72" r="8" fill="#E8634F"/></svg><h3>Fresh food</h3><p>Sandwiches, wraps and salads.</p></div>
         <div class="sh rv d1"><svg viewBox="0 0 200 130" aria-hidden="true"><rect x="0" y="104" width="200" height="4" fill="rgba(243,238,226,.25)"/><rect x="34" y="58" width="44" height="46" rx="8" fill="#F3EEE2"/><rect x="30" y="52" width="52" height="10" rx="5" fill="#EFB35C"/><rect x="40" y="72" width="32" height="8" rx="4" fill="#E8634F" opacity=".8"/><rect x="92" y="62" width="40" height="42" rx="8" fill="#F3EEE2"/><rect x="88" y="56" width="48" height="10" rx="5" fill="#5CCFD9"/><ellipse cx="156" cy="92" rx="14" ry="12" fill="#F6EBD3"/><ellipse cx="174" cy="94" rx="12" ry="10" fill="#F6EBD3"/></svg><h3>Breakfast</h3><p>Overnight oats, yogurt parfaits and eggs.</p></div>
         <div class="sh rv d2"><svg viewBox="0 0 200 130" aria-hidden="true"><rect x="0" y="104" width="200" height="4" fill="rgba(243,238,226,.25)"/><rect x="38" y="26" width="12" height="12" rx="3" fill="#E9E4D6"/><rect x="30" y="36" width="28" height="68" rx="10" fill="#5CCFD9"/><rect x="33" y="62" width="22" height="16" rx="2" fill="#F3EEE2"/><rect x="78" y="56" width="28" height="48" rx="5" fill="#E8634F"/><rect x="80" y="56" width="24" height="5" rx="2" fill="#D8D3C6"/><rect x="118" y="56" width="28" height="48" rx="5" fill="#EFB35C"/><rect x="120" y="56" width="24" height="5" rx="2" fill="#D8D3C6"/><rect x="164" y="30" width="12" height="10" rx="3" fill="#DCE9EA"/><rect x="156" y="38" width="28" height="66" rx="10" fill="rgba(160,224,232,.6)"/></svg><h3>Cold drinks</h3><p>Cold brew, sparkling water and sports drinks.</p></div>
@@ -743,7 +744,7 @@ footer a:hover{color:var(--on)}
   </div>
 </footer>
 
-<div class="dock" id="dock"><a class="btn" href="#request">Get a free site walk</a></div>
+<aside class="dock" id="dock" aria-label="Free site walk"><a class="btn" href="#request">Get a free site walk</a></aside>
 
 <script>
 /* Loads the form script next to this page, whether the address ends in /wicked-micro-markets, /wicked-micro-markets/ or is a domain root. */
