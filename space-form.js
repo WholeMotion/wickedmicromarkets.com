@@ -64,6 +64,9 @@
       ok.textContent = already ? 'We already have a request from that email, so you are on our list. Write to hello@wickedmicromarkets.com to add anything.' : 'Thank you. We read every request ourselves and will write back about your space.';
       ok.hidden = false;
       err.hidden = true;
+      // The form folds down to this note, so on a phone the visitor would be left looking at the footer (Forge, Nov 29).
+      ok.focus({ preventScroll: true });
+      if (ok.scrollIntoView) ok.scrollIntoView({ block: 'center' });
     }
     form.addEventListener('input', function (e) { if (e.target.removeAttribute) e.target.removeAttribute('aria-invalid'); err.hidden = true; });
     form.addEventListener('submit', function (e) {

@@ -221,7 +221,7 @@ button{font:inherit;color:inherit}
 .rep-kpis div{background:var(--paper);border-radius:16px;padding:14px}
 .rep-kpis b{display:block;font:600 26px/1 var(--display);letter-spacing:-.05em}
 .rep-kpis span{display:block;margin-top:6px;font-size:13px;color:var(--ink-3)}
-.rep h4{margin:0 0 10px;font:600 14px/1 var(--text);color:var(--ink-2)}
+.rep h3.rep-h{margin:0 0 10px;font:600 14px/1 var(--text);color:var(--ink-2)}
 .rep-bars{display:grid;gap:8px;margin-bottom:20px}
 .rep-bar{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center;font-size:14px}
 .rep-bar i{display:block;height:10px;border-radius:10px;background:var(--line)}
@@ -415,6 +415,8 @@ input:focus,select:focus{outline:none;border-color:var(--pine);background:#fff;b
 .form-end{display:grid;gap:14px;margin-top:6px}
 .form-end .btn{justify-self:start}
 .err{color:var(--err);font-weight:500;font-size:15px}
+.ok:focus{outline:none}
+form[data-space]{scroll-margin-top:24px}
 .ok{background:#DDEFE3;color:var(--ok);padding:16px;border-radius:14px;font-weight:500}
 form.sent label,form.sent .btn,form.sent .fit-note{display:none}
 .privacy{font-size:14px;color:var(--ink-3);line-height:1.5}
@@ -438,7 +440,7 @@ footer a:hover{color:var(--on)}
 .foot-stripes i:nth-child(2){background:var(--s2);transition-delay:.1s}
 .foot-stripes i:nth-child(3){background:var(--s3);transition-delay:.2s}
 .js .foot-stripes:not(.in) i{transform:scaleX(0)}
-@media (max-width:760px){.foot{grid-template-columns:1fr}footer a{display:inline-flex;align-items:center;min-height:44px}}
+@media (max-width:760px){.foot{grid-template-columns:1fr}footer a{display:inline-flex;align-items:center;min-height:44px}#foot-towns{grid-template-columns:1fr 1fr;column-gap:16px}}
 
 /* Phone dock */
 .dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:none;transform:translateY(150%);transition:transform .45s var(--ease)}
@@ -542,7 +544,7 @@ footer a:hover{color:var(--on)}
           <div><b>9</b><span>restock visits</span></div>
           <div><b>11pm</b><span>busiest hour</span></div>
         </div>
-        <h4>What sold</h4>
+        <h3 class="rep-h">What sold</h3>
         <div class="rep-bars">
           <div class="rep-bar"><span>Cold drinks</span><i><b style="--w:.82;background:var(--s3)"></b></i></div>
           <div class="rep-bar"><span>Fresh food</span><i><b style="--w:.64;background:var(--s1)"></b></i></div>
@@ -699,7 +701,7 @@ footer a:hover{color:var(--on)}
         <div class="form-end">
           <button class="btn" type="submit">Request my free site walk</button>
           <p class="err" role="alert" hidden></p>
-          <p class="ok" role="status" hidden></p>
+          <p class="ok" role="status" tabindex="-1" hidden></p>
           <p class="privacy">We use your details only to reply about your space. We never sell them or add you to a mailing list. We count page visits with Google Analytics, which never sees what you type here. <a href="https://wickedmicromarkets.com/privacy.html">Privacy and terms</a>.</p>
         </div>
       </form>
@@ -732,7 +734,7 @@ footer a:hover{color:var(--on)}
   </div>
 </footer>
 
-<div class="dock" id="dock"><a class="btn" href="#request">Get a free site walk</a></div>
+<aside class="dock" id="dock" aria-label="Quick request"><a class="btn" href="#request">Get a free site walk</a></aside>
 
 <script>
 /* Loads the form script next to this page, whether the address ends in /wicked-micro-markets, /wicked-micro-markets/ or is a domain root. */
@@ -813,7 +815,7 @@ footer a:hover{color:var(--on)}
   function onScroll() {
     ticking = false;
     var sy = scrollY, vh = innerHeight;
-    top.classList.toggle('scrolled', hero ? hero.getBoundingClientRect().bottom < 70 : sy > vh * 0.85);
+    top.classList.toggle('scrolled', hero ? hero.getBoundingClientRect().bottom < vh - 24 : sy > vh * 0.85);
     var r = req.getBoundingClientRect(), q = fit.getBoundingClientRect(), t = tapSec.getBoundingClientRect();
     var up = sy < lastY - 2; if (Math.abs(sy - lastY) > 2) { goingUp = up; lastY = sy; }
     dock.classList.toggle('show', goingUp && sy > vh * 0.8 && r.top > vh && !(q.top < vh && q.bottom > 0) && !(t.top < vh * .5 && t.bottom > vh * .5));
@@ -901,12 +903,15 @@ footer a:hover{color:var(--on)}
     var back = q.querySelector('.q-back'); if (back) back.addEventListener('click', function () { goQ(i - 1); });
   });
   d.getElementById('r-again').addEventListener('click', function () { answers = {}; d.querySelectorAll('#quiz input').forEach(function (x) { x.checked = false; }); goQ(0); });
-  d.getElementById('r-use').addEventListener('click', function () {
+  d.getElementById('r-use').addEventListener('click', function (e) {
     var f = d.querySelector('form[data-space]');
     if (answers.type) f.type.value = answers.type;
     if (answers.people) f.people.value = answers.people;
     f.fit.value = [answers.fit, 'space: ' + (answers.space || 'not answered')].join(', ');
     d.getElementById('fit-note').classList.add('on');
+    // Land on the form itself, not the section heading above it, so the filled-in answers are in view on phones (Forge, Nov 29).
+    e.preventDefault();
+    f.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     setTimeout(function () { f.place.focus({ preventScroll: true }); }, reduce ? 0 : 700);
   });
   goQ(0);
