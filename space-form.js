@@ -73,7 +73,35 @@
     try { if (w && typeof w.gtag === 'function' && !already) w.gtag('event', 'generate_lead', { form_name: 'space' }); } catch (e) { /* analytics must never break the form */ }
   }
 
-  var api = { lead: lead, check: check, suggestEmail: suggestEmail, row: row, save: save, TYPES: TYPES, PEOPLE: PEOPLE, KIND: KIND };
+  // Keeps what the visitor typed for this tab only (Forge, Nov 30 late): tapping "Privacy and terms", a reload or a phone
+  // dropping the page in the background no longer empties a half-filled form. sessionStorage, so it is gone when the tab
+  // closes; cleared the moment the request is saved; never sent anywhere.
+  var DRAFT_KEY = 'wmm-space-draft';
+  var DRAFT_FIELDS = ['place', 'town', 'type', 'people', 'name', 'email', 'phone', 'fit'];
+
+  /** The fields worth keeping, as a small object ({} when nothing is typed). */
+  function draftOf(get) {
+    var out = {};
+    DRAFT_FIELDS.forEach(function (n) { var v = String(get(n) == null ? '' : get(n)).slice(0, 254); if (v.trim()) out[n] = v; });
+    return out;
+  }
+
+  /** Puts a kept draft back, only into fields that are still empty (a town filled by the map card wins). Returns how many. */
+  function restore(draft, field) {
+    var n = 0;
+    if (!draft || typeof draft !== 'object') return 0;
+    DRAFT_FIELDS.forEach(function (k) {
+      var el = field(k), v = draft[k];
+      if (!el || typeof v !== 'string' || !v || el.value) return;
+      if (el.tagName === 'SELECT' && !Array.prototype.some.call(el.options, function (o) { return o.value === v; })) return;
+      el.value = v.slice(0, 254); n++;
+    });
+    return n;
+  }
+
+  function store(w) { try { return w && w.sessionStorage; } catch (e) { return null; } }
+
+  var api = { lead: lead, draftOf: draftOf, restore: restore, DRAFT_KEY: DRAFT_KEY, check: check, suggestEmail: suggestEmail, row: row, save: save, TYPES: TYPES, PEOPLE: PEOPLE, KIND: KIND };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (!root || !root.document) return;
 
@@ -81,8 +109,20 @@
     var ok = form.querySelector('.ok'), err = form.querySelector('.err'), btn = form.querySelector('button[type=submit]');
     var label = btn.textContent;
     var askedAbout = ''; // the slipped email we already asked about once
+    var field = function (n) { return form.querySelector('[name=' + n + ']'); };
+    var ss = store(root);
+    try { if (ss) restore(JSON.parse(ss.getItem(DRAFT_KEY) || 'null'), field); } catch (e) { /* a broken draft is simply ignored */ }
+    function keep() {
+      if (!ss || form.classList.contains('sent')) return;
+      try {
+        var d = draftOf(function (n) { var el = field(n); return el ? el.value : ''; });
+        if (Object.keys(d).length) ss.setItem(DRAFT_KEY, JSON.stringify(d)); else ss.removeItem(DRAFT_KEY);
+      } catch (e) { /* storage full or blocked: the form still works */ }
+    }
+    form.addEventListener('change', keep);
     function done(already) {
       form.classList.add('sent');
+      try { if (ss) ss.removeItem(DRAFT_KEY); } catch (e) { /* nothing to clear */ }
       lead(root, already);
       ok.textContent = already ? 'We already have a request from that email, so you are on our list. Write to hello@wickedmicromarkets.com to add anything.' : 'Thank you. We read every request ourselves and will write back about your space.';
       ok.hidden = false;
@@ -91,7 +131,7 @@
       ok.focus({ preventScroll: true });
       if (ok.scrollIntoView) ok.scrollIntoView({ block: 'center' });
     }
-    form.addEventListener('input', function (e) { if (e.target.removeAttribute) e.target.removeAttribute('aria-invalid'); err.hidden = true; });
+    form.addEventListener('input', function (e) { if (e.target.removeAttribute) e.target.removeAttribute('aria-invalid'); err.hidden = true; keep(); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
