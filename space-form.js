@@ -14,8 +14,28 @@
 
   function clean(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
 
+  // Common slips in the big email providers (Forge, Nov 30). A request with "gmial.com" or "gmail.con" can never be answered,
+  // so the form asks once; sending the same address again goes through as typed.
+  var TYPO_DOMAINS = {
+    'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gmal.com': 'gmail.com', 'gnail.com': 'gmail.com', 'gamil.com': 'gmail.com',
+    'gmail.co': 'gmail.com', 'gmail.con': 'gmail.com', 'gmail.cm': 'gmail.com', 'gmail.om': 'gmail.com', 'gmaill.com': 'gmail.com', 'gmail.comm': 'gmail.com',
+    'yahoo.co': 'yahoo.com', 'yahoo.con': 'yahoo.com', 'yaho.com': 'yahoo.com', 'yahooo.com': 'yahoo.com',
+    'hotmal.com': 'hotmail.com', 'hotmial.com': 'hotmail.com', 'hotmail.co': 'hotmail.com', 'hotmail.con': 'hotmail.com',
+    'outlok.com': 'outlook.com', 'outlook.co': 'outlook.com', 'outlook.con': 'outlook.com',
+    'icloud.co': 'icloud.com', 'icloud.con': 'icloud.com', 'iclod.com': 'icloud.com',
+    'aol.co': 'aol.com', 'aol.con': 'aol.com', 'maine.rr.co': 'maine.rr.com',
+  };
+
+  /** The likely meant address for a slipped provider domain ("sam@gmial.com" -> "sam@gmail.com"), or '' when it looks fine. */
+  function suggestEmail(email) {
+    var e = clean(email).toLowerCase(), at = e.lastIndexOf('@');
+    if (at < 1) return '';
+    var fix = TYPO_DOMAINS[e.slice(at + 1)];
+    return fix ? clean(email).slice(0, at) + '@' + fix : '';
+  }
+
   /** Check the fields. Returns { ok:true, value } or { ok:false, field, message }. */
-  function check(f) {
+  function check(f, opts) {
     var name = clean(f.name), email = clean(f.email), phone = clean(f.phone), place = clean(f.place), town = clean(f.town);
     var type = clean(f.type), people = clean(f.people), fit = clean(f.fit).slice(0, 120);
     if (!place) return { ok: false, field: 'place', message: 'What is the place called?' };
@@ -23,6 +43,8 @@
     if (TYPES.indexOf(type) < 0) return { ok: false, field: 'type', message: 'Pick the kind of place.' };
     if (!name) return { ok: false, field: 'name', message: 'Please tell us your name.' };
     if (!GOOD_EMAIL.test(email) || email.length > 254) return { ok: false, field: 'email', message: 'That email doesn’t look quite right. Mind checking it?' };
+    var meant = suggestEmail(email);
+    if (meant && !(opts && opts.keepEmail === email)) return { ok: false, field: 'email', suggest: meant, message: 'Did you mean ' + meant + '? Fix it, or send again to keep it as typed.' };
     if (phone && !/^[0-9+().\-\s]{7,25}$/.test(phone)) return { ok: false, field: 'phone', message: 'That phone number doesn’t look right. Leave it blank if you’d rather.' };
     return { ok: true, value: { name: name.slice(0, 60), email: email, phone: phone.slice(0, 25), place: place.slice(0, 80), town: town.slice(0, 60), type: type, people: PEOPLE.indexOf(people) >= 0 ? people : 'Not sure', fit: fit } };
   }
@@ -51,13 +73,14 @@
     try { if (w && typeof w.gtag === 'function' && !already) w.gtag('event', 'generate_lead', { form_name: 'space' }); } catch (e) { /* analytics must never break the form */ }
   }
 
-  var api = { lead: lead, check: check, row: row, save: save, TYPES: TYPES, PEOPLE: PEOPLE, KIND: KIND };
+  var api = { lead: lead, check: check, suggestEmail: suggestEmail, row: row, save: save, TYPES: TYPES, PEOPLE: PEOPLE, KIND: KIND };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (!root || !root.document) return;
 
   function wire(form) {
     var ok = form.querySelector('.ok'), err = form.querySelector('.err'), btn = form.querySelector('button[type=submit]');
     var label = btn.textContent;
+    var askedAbout = ''; // the slipped email we already asked about once
     function done(already) {
       form.classList.add('sent');
       lead(root, already);
@@ -76,8 +99,9 @@
       var hp = form.querySelector('[name=website2]');
       if (hp && hp.value) return; // a bot filled the hidden field
       var get = function (n) { var el = form.querySelector('[name=' + n + ']'); return el ? el.value : ''; };
-      var res = check({ name: get('name'), email: get('email'), phone: get('phone'), place: get('place'), town: get('town'), type: get('type'), people: get('people'), fit: get('fit') });
+      var res = check({ name: get('name'), email: get('email'), phone: get('phone'), place: get('place'), town: get('town'), type: get('type'), people: get('people'), fit: get('fit') }, { keepEmail: askedAbout });
       if (!res.ok) {
+        if (res.suggest) askedAbout = clean(get('email'));
         err.textContent = res.message;
         err.hidden = false;
         var bad = form.querySelector('[name=' + res.field + ']');

@@ -87,6 +87,9 @@ button{font:inherit;color:inherit}
 .nav a{text-decoration:none;opacity:.78;padding:10px 0;transition:opacity .2s}
 .nav a:hover{opacity:1}
 .nav .btn{opacity:1;min-height:44px;padding:0 18px;font-size:15px}
+/* Nov 30: the header button points to the form, so it steps aside while the form is on screen */
+.nav .btn{transition:opacity .3s,visibility .3s,transform .3s var(--ease)}
+.top.at-form .nav .btn{opacity:0;visibility:hidden;transform:translateY(-6px)}
 .top.scrolled{background:rgba(243,238,226,.88);color:var(--ink);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 1px 0 var(--line)}
 .top.scrolled .wrap{height:60px}
 .top.scrolled .logo .dk{opacity:0}
@@ -548,7 +551,7 @@ footer a:hover{color:var(--on)}
         </ul>
       </div>
       <figure class="rep rv d1" aria-label="A sample monthly report with example numbers">
-        <div class="rep-head"><div><b>Your building · March</b><span>Monthly market report</span></div><span class="rep-tag">Sample</span></div>
+        <div class="rep-head"><div><b>Your building</b><span>March · Monthly market report</span></div><span class="rep-tag">Sample</span></div>
         <div class="rep-kpis">
           <div><b>612</b><span>items bought</span></div>
           <div><b>9</b><span>restock visits</span></div>
@@ -693,8 +696,8 @@ footer a:hover{color:var(--on)}
       <form data-space novalidate class="rv d1" aria-labelledby="form-h">
         <h3 id="form-h">Tell us about your space</h3>
         <p class="fit-note" id="fit-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>We filled in your quiz answers.</span></p>
-        <label>Place name<input name="place" autocomplete="organization" maxlength="80" required></label>
-        <label>Town<input name="town" autocomplete="address-level2" maxlength="60" required list="town-options"></label>
+        <label>Place name<input name="place" autocomplete="organization" autocapitalize="words" enterkeyhint="next" maxlength="80" required></label>
+        <label>Town<input name="town" autocomplete="address-level2" autocapitalize="words" enterkeyhint="next" maxlength="60" required list="town-options"></label>
         <datalist id="town-options"></datalist>
         <label>Kind of place
           <select name="type" required>
@@ -707,9 +710,9 @@ footer a:hover{color:var(--on)}
             <option>Not sure</option><option>Under 50</option><option>50 to 150</option><option>150 to 500</option><option>Over 500</option>
           </select>
         </label>
-        <label>Your name<input name="name" autocomplete="name" maxlength="60" required></label>
-        <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
-        <label class="wide">Phone (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="25"></label>
+        <label>Your name<input name="name" autocomplete="name" autocapitalize="words" enterkeyhint="next" maxlength="60" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" maxlength="254" required></label>
+        <label class="wide">Phone (optional)<input name="phone" type="tel" autocomplete="tel" enterkeyhint="send" maxlength="25"></label>
         <input type="hidden" name="fit">
         <label class="hp" aria-hidden="true">Leave this empty<input name="website2" tabindex="-1" autocomplete="off"></label>
         <div class="form-end">
@@ -831,6 +834,7 @@ footer a:hover{color:var(--on)}
     var sy = scrollY, vh = innerHeight;
     top.classList.toggle('scrolled', hero ? hero.getBoundingClientRect().bottom < vh - 24 : sy > vh * 0.85);
     var r = req.getBoundingClientRect(), q = fit.getBoundingClientRect(), t = tapSec.getBoundingClientRect();
+    top.classList.toggle('at-form', r.top < vh * 0.6 && r.bottom > vh * 0.4);
     var up = sy < lastY - 2; if (Math.abs(sy - lastY) > 2) { goingUp = up; lastY = sy; }
     dock.classList.toggle('show', goingUp && sy > vh * 0.8 && r.top > vh && !(q.top < vh && q.bottom > 0) && !(t.top < vh * .5 && t.bottom > vh * .5));
     if (art && !reduce && sy < vh * 1.2) art.style.translate = '0 ' + (sy * 0.12).toFixed(1) + 'px';
