@@ -927,6 +927,8 @@ footer a:hover{color:var(--on)}
     if (answers.people) f.people.value = answers.people;
     f.fit.value = [answers.fit, 'space: ' + (answers.space || 'not answered')].join(', ');
     d.getElementById('fit-note').classList.add('on');
+    // Keep the quiz answers in the tab's draft straight away (the form only hears typing on its own).
+    try { f.dispatchEvent(new Event('change', { bubbles: true })); } catch (x) { /* older browsers: kept on the next keystroke */ }
     // Land on the form itself, not the section heading above it, so the filled-in answers are in view on phones (Forge, Nov 29).
     e.preventDefault();
     f.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });

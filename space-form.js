@@ -92,8 +92,11 @@
     if (!draft || typeof draft !== 'object') return 0;
     DRAFT_FIELDS.forEach(function (k) {
       var el = field(k), v = draft[k];
-      if (!el || typeof v !== 'string' || !v || el.value) return;
-      if (el.tagName === 'SELECT' && !Array.prototype.some.call(el.options, function (o) { return o.value === v; })) return;
+      if (!el || typeof v !== 'string' || !v) return;
+      var isSelect = el.tagName === 'SELECT';
+      // A list still on its first choice ("Choose one", "Not sure") counts as untouched.
+      if (isSelect ? (el.selectedIndex > 0 && el.value) : el.value) return;
+      if (isSelect && !Array.prototype.some.call(el.options, function (o) { return o.value === v; })) return;
       el.value = v.slice(0, 254); n++;
     });
     return n;
@@ -112,6 +115,9 @@
     var field = function (n) { return form.querySelector('[name=' + n + ']'); };
     var ss = store(root);
     try { if (ss) restore(JSON.parse(ss.getItem(DRAFT_KEY) || 'null'), field); } catch (e) { /* a broken draft is simply ignored */ }
+    // A kept fit quiz result brings back its "We filled in your quiz answers" note too.
+    var fitNote = form.querySelector('.fit-note'), fitEl = field('fit');
+    if (fitNote && fitEl && fitEl.value) fitNote.classList.add('on');
     function keep() {
       if (!ss || form.classList.contains('sent')) return;
       try {
