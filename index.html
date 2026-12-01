@@ -699,7 +699,7 @@ footer a:hover{color:var(--on)}
         <p class="fit-note" id="fit-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>We filled in your quiz answers.</span></p>
         <label>Place name<input name="place" autocomplete="organization" autocapitalize="words" enterkeyhint="next" maxlength="80" required></label>
         <label>Town<input name="town" autocomplete="address-level2" autocapitalize="words" enterkeyhint="next" maxlength="60" required list="town-options"></label>
-        <datalist id="town-options"></datalist>
+        <datalist id="town-options"><option value="South Portland"></option><option value="Portland"></option><option value="Falmouth"></option><option value="Westbrook"></option><option value="Gorham"></option><option value="Scarborough"></option><option value="Old Orchard Beach"></option><option value="Saco"></option><option value="Biddeford"></option></datalist>
         <label>Kind of place
           <select name="type" required>
             <option value="">Choose one</option>
@@ -736,7 +736,7 @@ footer a:hover{color:var(--on)}
       </div>
       <div>
         <h4>Where we go</h4>
-        <ul id="foot-towns"></ul>
+        <ul id="foot-towns"><li><a href="#towns">South Portland</a></li><li><a href="#towns">Portland</a></li><li><a href="#towns">Falmouth</a></li><li><a href="#towns">Westbrook</a></li><li><a href="#towns">Gorham</a></li><li><a href="#towns">Scarborough</a></li><li><a href="#towns">Old Orchard Beach</a></li><li><a href="#towns">Saco</a></li><li><a href="#towns">Biddeford</a></li></ul>
       </div>
       <div>
         <h4>Contact</h4>
@@ -968,8 +968,12 @@ footer a:hover{color:var(--on)}
     el.addEventListener('click', function () { pick(i); });
     el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i); } });
     var b = d.createElement('button'); b.type = 'button'; b.textContent = t.n; b.addEventListener('click', function () { pick(i); }); list.appendChild(b);
-    var o = d.createElement('option'); o.value = t.n; dl.appendChild(o);
-    var li = d.createElement('li'); li.innerHTML = '<a href="#towns"></a>'; li.firstChild.textContent = t.n; li.firstChild.addEventListener('click', function () { pick(i); }); ft.appendChild(li);
+    // The form's town suggestions and the footer towns are written in the page itself (Forge, Dec 1), so readers that
+    // skip scripts (some search and AI crawlers) still see every town; here they only get their tap. Added if missing.
+    if (!dl.querySelector('option[value="' + t.n + '"]')) { var o = d.createElement('option'); o.value = t.n; dl.appendChild(o); }
+    var fa = ft.querySelectorAll('a')[i];
+    if (!fa || fa.textContent !== t.n) { var li = d.createElement('li'); li.innerHTML = '<a href="#towns"></a>'; fa = li.firstChild; fa.textContent = t.n; ft.appendChild(li); }
+    fa.addEventListener('click', function () { pick(i); });
   });
   // The card's link carries the chosen town into the form, so a visitor types one thing less.
   tGo.addEventListener('click', function (e) {
