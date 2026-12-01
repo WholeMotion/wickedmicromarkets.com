@@ -55,17 +55,39 @@
     return { name: ('Wicked Micro Markets: ' + v.place).slice(0, 80), email: v.email, phone: v.phone || null, wants_to_test: false, details: details };
   }
 
-  /** Save once. Resolves { saved:true, already:bool } or rejects. */
-  function save(v, fetcher) {
-    return fetcher(SB + '/rest/v1/waitlist', {
+  // A phone on one bar of signal can leave a request hanging with "Sending…" for minutes (Forge, Dec 1). After this long the
+  // send is given up and the visitor is offered the email route below; the request may still have arrived (HQ keeps one per email).
+  var SEND_TIMEOUT_MS = 15000;
+
+  /** Save once. Resolves { saved:true, already:bool } or rejects (also after SEND_TIMEOUT_MS with no answer). */
+  function save(v, fetcher, timeoutMs) {
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer;
+    var gaveUp = new Promise(function (_, reject) {
+      timer = setTimeout(function () { if (ctl) ctl.abort(); reject(new Error('timeout')); }, timeoutMs || SEND_TIMEOUT_MS);
+    });
+    var sent = fetcher(SB + '/rest/v1/waitlist', {
       method: 'POST',
       headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
       body: JSON.stringify(row(v)),
+      signal: ctl ? ctl.signal : undefined,
     }).then(function (res) {
       if (res.ok) return { saved: true, already: false };
       if (res.status === 409) return { saved: true, already: true };
       throw new Error('status ' + res.status);
     });
+    return Promise.race([sent, gaveUp]).then(function (r) { clearTimeout(timer); return r; }, function (e) { clearTimeout(timer); throw e; });
+  }
+
+  var INBOX = 'hello@wickedmicromarkets.com';
+
+  /** When the send fails (no signal, a hiccup), an email link with the whole request already written, so the visitor
+   *  sends it from their own mail app instead of typing it again (Forge, Dec 1). Only what they typed; nothing else. */
+  function mailto(v) {
+    var body = ['Hi, I would like a free site walk.', '', 'Place: ' + v.place, 'Town: ' + v.town, 'Kind of place: ' + v.type,
+      'People there on a normal day: ' + v.people, 'Name: ' + v.name, 'Email: ' + v.email, 'Phone: ' + (v.phone || 'none given')]
+      .concat(v.fit ? ['Fit quiz: ' + v.fit] : []).join('\n');
+    return 'mailto:' + INBOX + '?subject=' + encodeURIComponent('Free site walk: ' + v.place) + '&body=' + encodeURIComponent(body);
   }
 
   /** Counts a finished request in Google Analytics as "generate_lead" (Lucas, Nov 25). Never sends what was typed. */
@@ -104,7 +126,7 @@
 
   function store(w) { try { return w && w.sessionStorage; } catch (e) { return null; } }
 
-  var api = { lead: lead, draftOf: draftOf, restore: restore, DRAFT_KEY: DRAFT_KEY, check: check, suggestEmail: suggestEmail, row: row, save: save, TYPES: TYPES, PEOPLE: PEOPLE, KIND: KIND };
+  var api = { lead: lead, draftOf: draftOf, restore: restore, DRAFT_KEY: DRAFT_KEY, check: check, suggestEmail: suggestEmail, row: row, save: save, mailto: mailto, SEND_TIMEOUT_MS: SEND_TIMEOUT_MS, TYPES: TYPES, PEOPLE: PEOPLE, KIND: KIND };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (!root || !root.document) return;
 
@@ -157,7 +179,14 @@
       btn.disabled = true;
       btn.textContent = 'Sending…';
       save(res.value, root.fetch.bind(root)).then(function (r) { done(r.already); }).catch(function () {
-        err.textContent = 'That didn’t go through. Check your connection and try again, or write to hello@wickedmicromarkets.com.';
+        // The draft stays kept, so "try again" needs no retyping; the link hands the same request to their mail app.
+        err.textContent = 'That didn’t go through. Check your connection and try again, or ';
+        var a = root.document.createElement('a');
+        a.href = mailto(res.value);
+        a.className = 'mail-it';
+        a.textContent = 'email it to us instead';
+        err.appendChild(a);
+        err.appendChild(root.document.createTextNode(' (your details are already written in).'));
         err.hidden = false;
       }).then(function () {
         btn.disabled = false;
