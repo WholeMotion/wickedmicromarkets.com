@@ -86,6 +86,7 @@ button{font:inherit;color:inherit}
 .nav{display:flex;align-items:center;gap:30px;font:500 15px/1 var(--text)}
 .nav a{text-decoration:none;opacity:.78;padding:10px 0;transition:opacity .2s}
 .nav a:hover{opacity:1}
+.nav a[aria-current]{opacity:1;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;text-decoration-color:var(--orange)}
 .nav .btn{opacity:1;min-height:44px;padding:0 18px;font-size:15px}
 /* Nov 30: the header button points to the form, so it steps aside while the form is on screen */
 .nav .btn{transition:opacity .3s,visibility .3s,transform .3s var(--ease)}
@@ -830,12 +831,19 @@ footer a:hover{color:var(--on)}
 
   /* Header, dock, parallax */
   var top = d.getElementById('top'), dock = d.getElementById('dock'), req = d.getElementById('request'), fit = d.getElementById('fit'), tapSec = d.getElementById('tap') || d.createElement('div'), ticking = false, lastY = 0, goingUp = false;
+  var navLinks = [].slice.call(d.querySelectorAll('.nav a[href^="#"]:not(.btn)')).filter(function (l) { return d.getElementById(l.getAttribute('href').slice(1)); });
+  var navSecs = navLinks.map(function (l) { return d.getElementById(l.getAttribute('href').slice(1)); });
   function onScroll() {
     ticking = false;
     var sy = scrollY, vh = innerHeight;
     top.classList.toggle('scrolled', hero ? hero.getBoundingClientRect().bottom < vh - 24 : sy > vh * 0.85);
     var r = req.getBoundingClientRect(), q = fit.getBoundingClientRect(), t = tapSec.getBoundingClientRect();
     top.classList.toggle('at-form', r.top < vh * 0.6 && r.bottom > vh * 0.4);
+    // The menu shows where you are: a link is current from its section's top to the next linked section's top.
+    for (var i = 0; i < navSecs.length; i++) {
+      var a = navSecs[i].getBoundingClientRect().top, b = i + 1 < navSecs.length ? navSecs[i + 1].getBoundingClientRect().top : navSecs[i].getBoundingClientRect().bottom;
+      if (a <= vh * 0.4 && b > vh * 0.4) navLinks[i].setAttribute('aria-current', 'location'); else navLinks[i].removeAttribute('aria-current');
+    }
     var up = sy < lastY - 2; if (Math.abs(sy - lastY) > 2) { goingUp = up; lastY = sy; }
     dock.classList.toggle('show', goingUp && sy > vh * 0.8 && r.top > vh && !(q.top < vh && q.bottom > 0) && !(t.top < vh * .5 && t.bottom > vh * .5));
     if (art && !reduce && sy < vh * 1.2) art.style.translate = '0 ' + (sy * 0.12).toFixed(1) + 'px';
