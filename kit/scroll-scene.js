@@ -16,10 +16,14 @@
  * data-length: how tall the scroll runway is, in % of the screen height (default 300).
  * data-frames-small: optional lighter set used on phones (<= 760px wide).
  * Reduced motion: shows the last frame and every beat, no scrubbing.
+ * Data saver or a 2G-speed connection: loads every 4th frame only (a quarter of the download), so the page and its
+ * form come first on a weak phone signal; scrolling still plays the scene, just with fewer steps.
  */
 (function () {
   'use strict';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var conn = navigator.connection || {};
+  var lite = !!conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
 
   function framePath(pattern, n, pad) {
     var s = String(n);
@@ -53,12 +57,14 @@
     }
 
     // Load the first and last frames now, then every 8th, then fill the gaps when the browser is idle.
+    // On a lite connection stop at every 4th frame; drawing falls back to the nearest loaded frame.
     function preload() {
       load(0); load(count - 1);
       var order = [];
-      for (var step = 8; step >= 1; step = Math.floor(step / 2)) {
+      var finest = lite ? 4 : 1;
+      for (var step = 8; step >= finest; step = Math.floor(step / 2)) {
         for (var i = 0; i < count; i += step) if (order.indexOf(i) < 0) order.push(i);
-        if (step === 1) break;
+        if (step === finest) break;
       }
       var k = 0;
       (function next() {
@@ -139,6 +145,7 @@
       return;
     }
 
+    if (lite) section.classList.add('scene--lite');
     preload();
     size();
     render();
