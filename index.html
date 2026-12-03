@@ -162,7 +162,9 @@ button{font:inherit;color:inherit}
 .about blockquote{margin:0;font:600 clamp(26px,3vw,40px)/1.15 var(--display);letter-spacing:-.045em}
 .about .lede{max-width:52ch}
 .about-facts{list-style:none;margin:32px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-.about-facts li{padding:10px 16px;border-radius:999px;background:var(--paper-3);box-shadow:inset 0 0 0 1px var(--line);font:500 15px/1.2 var(--text)}
+.about-facts li{padding:10px 16px;border-radius:20px;background:var(--paper-3);box-shadow:inset 0 0 0 1px var(--line);font:500 15px/1.3 var(--text);text-wrap:balance}
+/* Phones: the longest fact fits one line on most phones; if it still wraps (narrow phones), the 20px corners keep it a soft card instead of a squashed pill. */
+@media (max-width:420px){.about-facts li{font-size:14px;padding:10px 14px}}
 .about .sig{margin-top:28px;font:500 16px/1.4 var(--text);color:var(--ink-2)}
 .about .sig b{color:var(--ink);font-weight:600}
 @media (max-width:900px){.about{grid-template-columns:1fr}.duo{max-width:300px}}
