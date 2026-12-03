@@ -209,6 +209,8 @@ button{font:inherit;color:inherit}
 .inc2-list li::before{content:"";position:absolute;left:0;top:30px;width:22px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--s1) 0 33%,var(--s2) 33% 66%,var(--s3) 66%)}
 .inc2-note{margin:28px 0 24px;color:var(--on-2)}
 @media (max-width:900px){.inc2{grid-template-columns:1fr}}
+/* Desktop: the heading stays beside the list while it is read, so the left half is never empty */
+@media (min-width:901px) and (min-height:640px){.inc2>h2{position:sticky;top:120px}}
 
 /* Sample host report (the "receipt" for property managers) */
 .rep-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,96px);align-items:center}
