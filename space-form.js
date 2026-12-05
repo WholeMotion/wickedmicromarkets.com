@@ -34,6 +34,18 @@
     return fix ? clean(email).slice(0, at) + '@' + fix : '';
   }
 
+  // A number we can call back (Forge, Dec 5): a US number has 10 digits (11 with a leading 1); one starting with "+" is
+  // from abroad, 8 to 15 digits. Seven digits is a local number missing its area code, so ask for that by name.
+  function phoneCheck(phone) {
+    var wrong = 'That phone number doesn’t look right. Leave it blank if you’d rather.';
+    if (!/^[0-9+().\-\s]{7,25}$/.test(phone) || phone.lastIndexOf('+') > 0) return wrong;
+    var digits = phone.replace(/\D/g, '');
+    if (phone.charAt(0) === '+') return digits.length >= 8 && digits.length <= 15 ? '' : wrong;
+    if (digits.length === 7) return 'Please add the area code (207 for most of Southern Maine) so we can call you back.';
+    if (digits.length === 10 || (digits.length === 11 && digits.charAt(0) === '1')) return '';
+    return wrong;
+  }
+
   /** Check the fields. Returns { ok:true, value } or { ok:false, field, message }. */
   function check(f, opts) {
     var name = clean(f.name), email = clean(f.email), phone = clean(f.phone), place = clean(f.place), town = clean(f.town);
@@ -45,7 +57,8 @@
     if (!GOOD_EMAIL.test(email) || email.length > 254) return { ok: false, field: 'email', message: 'That email doesn’t look quite right. Mind checking it?' };
     var meant = suggestEmail(email);
     if (meant && !(opts && opts.keepEmail === email)) return { ok: false, field: 'email', suggest: meant, message: 'Did you mean ' + meant + '? Fix it, or send again to keep it as typed.' };
-    if (phone && !/^[0-9+().\-\s]{7,25}$/.test(phone)) return { ok: false, field: 'phone', message: 'That phone number doesn’t look right. Leave it blank if you’d rather.' };
+    var phoneProblem = phone ? phoneCheck(phone) : '';
+    if (phoneProblem) return { ok: false, field: 'phone', message: phoneProblem };
     return { ok: true, value: { name: name.slice(0, 60), email: email, phone: phone.slice(0, 25), place: place.slice(0, 80), town: town.slice(0, 60), type: type, people: PEOPLE.indexOf(people) >= 0 ? people : 'Not sure', fit: fit } };
   }
 
