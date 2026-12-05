@@ -159,10 +159,28 @@
       ok.focus({ preventScroll: true });
       if (ok.scrollIntoView) ok.scrollIntoView({ block: 'center' });
     }
-    form.addEventListener('input', function (e) { if (e.target.removeAttribute) e.target.removeAttribute('aria-invalid'); err.hidden = true; keep(); });
+    // A field problem is written right under that field, not under the button (Forge, Dec 5): on a phone the
+    // button sits far below the first fields, so the visitor saw an empty, focused box and no reason.
+    function clearHint(el) {
+      if (!el || !el.removeAttribute) return;
+      el.removeAttribute('aria-invalid');
+      var hint = el.parentNode && el.parentNode.querySelector && el.parentNode.querySelector('.field-err');
+      if (hint) hint.parentNode.removeChild(hint);
+      if (el.getAttribute && el.getAttribute('aria-describedby') === 'field-err-' + el.name) el.removeAttribute('aria-describedby');
+    }
+    function showHint(el, message) {
+      var hint = root.document.createElement('span');
+      hint.className = 'field-err';
+      hint.id = 'field-err-' + el.name;
+      hint.textContent = message;
+      el.parentNode.appendChild(hint);
+      el.setAttribute('aria-invalid', 'true');
+      el.setAttribute('aria-describedby', hint.id);
+    }
+    form.addEventListener('input', function (e) { clearHint(e.target); err.hidden = true; keep(); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+      form.querySelectorAll('[aria-invalid]').forEach(clearHint);
       err.hidden = true;
       var hp = form.querySelector('[name=website2]');
       if (hp && hp.value) return; // a bot filled the hidden field
@@ -170,10 +188,15 @@
       var res = check({ name: get('name'), email: get('email'), phone: get('phone'), place: get('place'), town: get('town'), type: get('type'), people: get('people'), fit: get('fit') }, { keepEmail: askedAbout });
       if (!res.ok) {
         if (res.suggest) askedAbout = clean(get('email'));
-        err.textContent = res.message;
-        err.hidden = false;
         var bad = form.querySelector('[name=' + res.field + ']');
-        if (bad) { bad.setAttribute('aria-invalid', 'true'); bad.focus(); }
+        if (bad && bad.type !== 'hidden') {
+          showHint(bad, res.message);
+          bad.focus({ preventScroll: true });
+          if (bad.scrollIntoView) bad.scrollIntoView({ block: 'center' });
+        } else {
+          err.textContent = res.message;
+          err.hidden = false;
+        }
         return;
       }
       btn.disabled = true;

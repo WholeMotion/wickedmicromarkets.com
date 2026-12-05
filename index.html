@@ -432,7 +432,9 @@ input,select{width:100%;min-height:54px;padding:0 16px;border-radius:14px;border
 @media (hover:hover){input:hover,select:hover{border-color:var(--ink-3)}}
 select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%230F2018' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
 input:focus,select:focus{outline:none;border-color:var(--pine);background:#fff;box-shadow:0 0 0 4px rgba(15,44,29,.13)}
-[aria-invalid="true"]{border-color:var(--err)}
+[aria-invalid="true"]{border-color:var(--err);background:#FDF4F1}
+input[aria-invalid="true"]:focus,select[aria-invalid="true"]:focus{border-color:var(--err);box-shadow:0 0 0 4px rgba(179,54,27,.14)}
+.field-err{color:var(--err);font:500 14px/1.35 var(--text)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .form-end{display:grid;gap:14px;margin-top:6px}
 .form-end .btn{justify-self:start}
