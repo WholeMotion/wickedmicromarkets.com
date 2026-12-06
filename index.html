@@ -996,7 +996,13 @@ footer a{text-decoration:none;display:inline-block;padding:6px 0;transition:colo
   // The card's link carries the chosen town into the form, so a visitor types one thing less.
   tGo.addEventListener('click', function (e) {
     var form = d.querySelector('form[data-space]'), f = form && form.querySelector('input[name="town"]'); if (!f) return;
-    e.preventDefault(); f.value = TOWNS[picked].n; form.scrollIntoView({ block: 'start' });
+    e.preventDefault(); f.value = TOWNS[picked].n;
+    // Tell the form, as typing would: the tab's draft keeps the town and a red "add your town" note clears (Forge, Dec 6).
+    try { f.dispatchEvent(new Event('input', { bubbles: true })); } catch (x) { /* older browsers: kept on the next keystroke */ }
+    // Glide like "Use my answers" does, then put the cursor in the first box still empty, so they can carry on typing.
+    form.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    var next = [].filter.call(form.querySelectorAll('input[required]'), function (x) { return !x.value; })[0];
+    if (next) setTimeout(function () { next.focus({ preventScroll: true }); }, reduce ? 0 : 700);
   });
   pick(0);
 })();
