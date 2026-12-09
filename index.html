@@ -210,6 +210,7 @@ button{font:inherit;color:inherit}
 .inc2-list li{position:relative;padding:20px 0 20px 40px;border-bottom:1px solid var(--pline);font-size:clamp(17px,1.4vw,19px);color:var(--on)}
 .inc2-list li::before{content:"";position:absolute;left:0;top:30px;width:22px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--s1) 0 33%,var(--s2) 33% 66%,var(--s3) 66%)}
 .inc2-note{margin:28px 0 24px;color:var(--on-2)}
+.inc2-note .nw{white-space:nowrap}
 @media (max-width:900px){.inc2{grid-template-columns:1fr}}
 /* Desktop: the heading stays beside the list while it is read, so the left half is never empty */
 @media (min-width:901px) and (min-height:640px){.inc2>h2{position:sticky;top:120px}}
@@ -547,7 +548,7 @@ footer a{text-decoration:none;display:inline-block;padding:6px 0;transition:colo
           <li>Payments, refunds and questions come to us, never your front desk</li>
           <li>A monthly report, and a free spot on the cooler screen for your own news</li>
         </ul>
-        <p class="inc2-note rv d2">Revenue share available for high-volume locations.</p>
+        <p class="inc2-note rv d2">Revenue share available for <span class="nw">high-volume</span> locations.</p>
         <a class="btn rv d2" href="#fit">See if your property fits</a>
       </div>
     </div>
