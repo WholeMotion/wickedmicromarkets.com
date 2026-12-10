@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400&display=swap&text=Sam+%26Lucas" rel="stylesheet">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.wmmReady)document.documentElement.classList.remove('js')},3000)</script>
 <style>
 :root{
   --paper:#F3EEE2;--paper-2:#E9E2D1;--paper-3:#FBF8F1;--ink:#0F2018;--ink-2:#46564C;--ink-3:#566259;--line:rgba(15,32,24,.12);--line-2:rgba(15,32,24,.24);
@@ -479,6 +479,7 @@ footer a{text-decoration:none;display:inline-block;padding:6px 0;transition:colo
 /* Reveal */
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
+@media print{.js .rv{opacity:1;transform:none}.js .foot-stripes:not(.in) i{transform:none}}
 .rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -870,6 +871,7 @@ footer a{text-decoration:none;display:inline-block;padding:6px 0;transition:colo
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
     els.forEach(function (el) { io.observe(el); });
   } else els.forEach(function (el) { el.classList.add('in'); });
+  window.wmmReady = true; /* the page script got this far: keep the reveals (else, after 3 s, everything simply shows) */
 
   /* Number counters */
   d.querySelectorAll('.num[data-count]').forEach(function (el) {
