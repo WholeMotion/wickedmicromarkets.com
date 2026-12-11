@@ -211,6 +211,8 @@ button{font:inherit;color:inherit}
 .statement{padding:clamp(88px,11vw,150px) 0}
 .statement .stripes{width:72px;gap:6px;margin-bottom:32px}.statement .stripes i{height:7px}
 .say{font:600 clamp(30px,4.4vw,64px)/1.08 var(--display);letter-spacing:-.05em;max-width:22ch;text-wrap:balance}
+.say-rest{color:var(--ink-3)}
+@media (max-width:480px){.say{font-size:clamp(26px,7.2vw,30px);line-height:1.1}}
 .say-sub{margin-top:28px;font-size:clamp(18px,1.6vw,22px);color:var(--ink-2);max-width:48ch}
 .inc2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:start}
 .inc2-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--pline)}
@@ -535,7 +537,7 @@ footer a{text-decoration:none;display:inline-block;padding:6px 0;transition:colo
   <section class="band statement" id="why">
     <div class="wrap">
       <span class="stripes rv" aria-hidden="true"><i></i><i></i><i></i></span>
-      <p class="say rv d1">It costs your building nothing. We install it in 2 to 4 weeks, most sites get two coolers side by side, and it never closes.</p>
+      <p class="say rv d1">It costs your building nothing. <span class="say-rest">We install it in 2 to 4 weeks, most sites get two coolers side by side, and it never closes.</span></p>
       <p class="say-sub rv d2">Every new site starts with a 60-day trial. Apartments, workplaces, hotels, gyms and campuses from Falmouth to Biddeford.</p>
     </div>
   </section>
