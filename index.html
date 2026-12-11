@@ -98,6 +98,10 @@ button{font:inherit;color:inherit}
 .top.scrolled .wrap{height:60px}
 .top.scrolled .logo .dk{opacity:0}
 .top.scrolled .logo .lt{opacity:1}
+/* Dec 11: over the dark green sections (what we do, the request form, the footer) the bar turns dark glass with the light logo, instead of a grey band with the heading showing through */
+.top.scrolled.on-dark{background:rgba(15,44,29,.95);color:var(--on);box-shadow:0 1px 0 var(--pline)}
+.top.scrolled.on-dark .logo .dk{opacity:1}
+.top.scrolled.on-dark .logo .lt{opacity:0}
 @media (max-width:900px){.nav a:not(.btn){display:none}.logo{width:126px}}
 
 /* Hero */
@@ -850,12 +854,17 @@ footer a{text-decoration:none;display:inline-block;padding:6px 0;transition:colo
   var top = d.getElementById('top'), dock = d.getElementById('dock'), req = d.getElementById('request'), fit = d.getElementById('fit'), tapSec = d.getElementById('tap') || d.createElement('div'), ticking = false, lastY = 0, goingUp = false;
   var navLinks = [].slice.call(d.querySelectorAll('.nav a[href^="#"]:not(.btn)')).filter(function (l) { return d.getElementById(l.getAttribute('href').slice(1)); });
   var navSecs = navLinks.map(function (l) { return d.getElementById(l.getAttribute('href').slice(1)); });
+  var darkSecs = [].slice.call(d.querySelectorAll('main .pine, body > footer'));
   function onScroll() {
     ticking = false;
     var sy = scrollY, vh = innerHeight;
     top.classList.toggle('scrolled', hero ? hero.getBoundingClientRect().bottom < vh - 24 : sy > vh * 0.85);
     var r = req.getBoundingClientRect(), q = fit.getBoundingClientRect(), t = tapSec.getBoundingClientRect();
     top.classList.toggle('at-form', r.top < vh * 0.6 && r.bottom > vh * 0.4);
+    // The bar matches what is under it: dark glass over the dark green sections, cream over the light ones.
+    var mid = top.offsetHeight / 2, onDark = false;
+    for (var k = 0; k < darkSecs.length; k++) { var dr = darkSecs[k].getBoundingClientRect(); if (dr.top <= mid && dr.bottom > mid) { onDark = true; break; } }
+    top.classList.toggle('on-dark', onDark);
     // The menu shows where you are: a link is current from its section's top to the next linked section's top.
     for (var i = 0; i < navSecs.length; i++) {
       var a = navSecs[i].getBoundingClientRect().top, b = i + 1 < navSecs.length ? navSecs[i + 1].getBoundingClientRect().top : navSecs[i].getBoundingClientRect().bottom;
