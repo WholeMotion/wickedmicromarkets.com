@@ -464,6 +464,8 @@ form.sent label,form.sent .btn,form.sent .fit-note{display:none}
 /* Footer */
 footer{background:var(--deep);color:var(--on-2);padding:80px 0 40px;font-size:15px;position:relative;overflow:hidden}
 .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+/* Dec 12: on wide screens the nine footer towns sit in two columns (was one tall column of nine beside a three-line Contact); tablets keep one so names never wrap */
+@media (min-width:1024px){.foot{grid-template-columns:1.4fr 1.3fr 1fr}#foot-towns{grid-template-columns:1fr 1fr;column-gap:24px}}
 footer .flogo{width:180px;height:auto;margin-bottom:20px}
 footer h4{margin:0 0 14px;font:600 14px/1 var(--text);color:var(--on)}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
