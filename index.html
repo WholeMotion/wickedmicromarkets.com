@@ -389,7 +389,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .town{cursor:pointer}
 .town circle.dot{fill:var(--pine);stroke:var(--paper-3);stroke-width:3;transition:r .35s var(--ease),fill .2s}
 .town circle.hit{fill:transparent}
-.town text{font:600 13px var(--text);fill:var(--ink);paint-order:stroke;stroke:var(--paper-3);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.town text{font:600 13px var(--text);fill:var(--ink);paint-order:stroke;stroke:var(--paper-3);stroke-width:4px;stroke-linejoin:round;-webkit-user-select:none;user-select:none}
 .town.home circle.dot{fill:var(--orange)}
 .town[aria-pressed="true"] circle.dot{r:11;fill:var(--orange)}
 @media (hover:hover){.town:hover circle.dot{r:11;fill:var(--orange)}}
@@ -1002,6 +1002,8 @@ footer a{text-decoration:none;display:inline-block;padding:6px 0;transition:colo
     var el = d.createElementNS(NS, 'g'); el.setAttribute('class', 'town' + (t.home ? ' home' : '')); el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button'); el.setAttribute('aria-label', t.n);
     var hit = d.createElementNS(NS, 'circle'); hit.setAttribute('class', 'hit'); hit.setAttribute('cx', t.x); hit.setAttribute('cy', t.y); hit.setAttribute('r', 20);
     var dot = d.createElementNS(NS, 'circle'); dot.setAttribute('class', 'dot'); dot.setAttribute('cx', t.x); dot.setAttribute('cy', t.y); dot.setAttribute('r', t.home ? 9 : 7);
+    // The name is part of the tap target too (Forge, Dec 21): on a phone the map shrinks and the dot alone is about 33px,
+    // so a tap on "Old Orchard Beach" itself did nothing. The label's outline stroke widens its painted area a little.
     var tx = d.createElementNS(NS, 'text'); tx.setAttribute('x', t.x + t.lx); tx.setAttribute('y', t.y + t.ly); tx.textContent = t.n;
     el.appendChild(hit); el.appendChild(dot); el.appendChild(tx); g.appendChild(el);
     el.addEventListener('click', function () { pick(i); });
